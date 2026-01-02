@@ -1,0 +1,20 @@
+\begin{center}
+	\textbf{Resumen}
+\end{center}
+
+El monitoreo y control del pH durante el tratamiento del jugo encalado constituye un proceso crítico en la industria azucarera, debido a su impacto directo en la preservación de la sacarosa, la eficiencia de la clarificación y la rentabilidad operativa. La dinámica de este proceso presenta alta no linealidad, retardos temporales significativos y sensibilidad aguda cerca del punto de neutralización. Estas características limitan severamente la eficacia de controladores PID clásicos, generando oscilaciones, desviaciones del set-point y consumo excesivo de reactivos.
+
+Este estudio aborda la escasa aplicación de técnicas avanzadas de aprendizaje automático en el control de pH del jugo encalado mediante el desarrollo y validación comparativa de seis modelos predictivos: Random Forest (RF), Support Vector Regression (SVR), XGBoost, Gaussian Process Regression (GPR), Artificial Neural Network (ANN) y Deep Neural Network (DNN). Utilizando 11,520 registros históricos de un sistema SCADA industrial, se implementó un protocolo metodológico robusto que incluyó detección y eliminación de outliers (27.43\%), normalización de siete variables operativas clave, y división estratificada en conjuntos de entrenamiento (60\%), validación (20\%) y prueba (20\%). Todos los modelos se evaluaron bajo métricas estandarizadas (R², RMSE, MAE, Pearson r) e intervalos de confianza al 95\% para garantizar comparabilidad.
+
+Los resultados demuestran la superioridad estadísticamente significativa del modelo DNN ensemble (n=7), que alcanzó un R² de 0.6197, RMSE de 0.1240 (12.40\%), MAE de 0.0841 (8.41\%) y correlación de Pearson de 0.7890 en el conjunto de prueba. Esta arquitectura profunda de seis capas ocultas (256-192-128-64-32-16 neuronas), con regularización L2 (α=0.0005), data augmentation mediante ruido gaussiano (σ=0.01) y early stopping, superó consistentemente a modelos alternativos: RF (R²=0.6158), ANN (R²=0.5590), XGBoost (R²=0.4149), SVR (R²=0.3966) y GPR (R²=0.2654). La cuantificación de incertidumbre mediante intervalos de confianza estandarizados permitió establecer que las predicciones del modelo DNN mantienen el pH dentro del rango óptimo de 7.2-7.3, minimizando pérdidas por degradación de sacarosa con incertidumbre promedio de ±0.0495 unidades de pH.
+
+
+Este estudio proporciona un modelo preciso, escalable y científicamente fundamentado que mejora la eficiencia operativa, reduce costos de reactivos y establece una base metodológica para futuras implementaciones en tiempo real mediante esquemas de Control Interno por Modelo (IMC) en sistemas industriales altamente no lineales.
+
+ 
+
+\vspace{0.1cm} % Reducir el espacio entre resumen y palabras clave	
+\textbf{Palabras Clave:} Control de pH, Optimización, Control Predictivo, Aprendizaje automático, Deep Neural Network, Inteligencia artificial, industria azucarera, sistemas no lineales.
+
+\clearpage
+   

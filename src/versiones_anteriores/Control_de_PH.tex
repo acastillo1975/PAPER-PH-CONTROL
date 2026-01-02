@@ -1,0 +1,877 @@
+\documentclass[a4paper,10pt]{article}
+
+% Paquetes necesarios
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{caption}
+\usepackage{multicol}
+\usepackage{setspace}
+\usepackage{fancyhdr} % Para encabezados y pies de página personalizados
+\usepackage{ragged2e} % Alternativa para justificar texto
+\usepackage{newtxtext,newtxmath} % Fuente Times New Roman para todo el documento
+\usepackage{graphicx} % Para insertar imágenes
+\usepackage{caption} % Para personalizar pies de figuras
+\usepackage{float} % Control de posición de figuras
+\usepackage{tabularx} % Ajuste automático de ancho de columnas
+\usepackage{float} % Control de posición de la tabla
+\usepackage{setspace} % Control de espacio entre líneas
+\usepackage{url} % Manejo de enlaces
+\renewcommand{\arraystretch}{1.5} % Aumentar espacio entre filas
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+
+
+\geometry{a4paper, margin=1in} % Márgenes adecuados
+\geometry{top=2cm, bottom=2cm, left=1.5cm, right=1.5cm}
+
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+	language=Python,
+	basicstyle=\ttfamily\footnotesize,  % Tipo de letra y tamaño
+	keywordstyle=\color{blue}\bfseries, % Color para palabras clave
+	commentstyle=\color{green},         % Color para comentarios
+	stringstyle=\color{red},            % Color para strings
+	numbers=left,                       % Numeración de líneas
+	numberstyle=\tiny\color{gray},      % Estilo de los números
+	stepnumber=1,                       % Cada cuántas líneas se numera
+	numbersep=10pt,                     % Espacio entre número y código
+	frame=single,                       % Marco alrededor del código
+	breaklines=true,                    % Ajustar líneas largas
+	captionpos=b                        % Posición de la leyenda
+}
+
+
+\bibliographystyle{apalike} % Estilo APA para bibliografía
+
+% Redefinir el formato de las secciones para que usen texto de 10 puntos
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+	{-3.5ex \@plus -1ex \@minus -.2ex}%
+	{2.3ex \@plus.2ex}%
+	{\normalfont\fontsize{10}{12}\bfseries}}	
+\makeatother
+
+% Ajuste del tamaño y espaciado de subsecciones
+\makeatletter
+\renewcommand\subsection{
+	\@startsection{subsection}{2}{0pt}{-1ex}{0.5ex}{\normalfont\normalsize\bfseries}
+}
+\makeatother
+
+
+% Ajustar espacio entre párrafos
+\setlength{\parskip}{5pt} % Sin espacio entre párrafos
+\setlength{\parindent}{15pt} % Sangría al inicio del párrafo
+
+
+
+% Estilo del título principal y segunda línea
+\newcommand{\tituloprincipal}[2]{
+	\begin{center}
+		{\fontsize{16}{20}\selectfont \textbf{#1} \\[0.5em]}
+		{\fontsize{12}{15}\selectfont #2}
+	\end{center}
+}
+
+% Añade estos comandos en el preámbulo de tu documento para reducir el espacio entre las figuras y los párrafos:
+
+\setlength{\textfloatsep}{10pt plus 1.0pt minus 2.0pt} % Espacio entre imagen y texto
+\setlength{\floatsep}{8pt plus 1.0pt minus 2.0pt} % Espacio entre figuras consecutivas
+\setlength{\intextsep}{8pt plus 1.0pt minus 2.0pt} % Espacio entre figuras en línea y texto
+
+
+% Configuración de leyendas según APA
+\captionsetup{
+	font={small}, % Tamaño de fuente 10 para leyendas
+	labelfont={bf}, % Etiqueta de figura en negrita (Figura X)
+	textfont={it}, % Texto de leyenda en cursiva
+	justification=justified, % Justificación completa de la leyenda
+	singlelinecheck=false % Alineación izquierda para leyendas de una línea
+}
+
+
+
+
+% Inicio del documento
+\begin{document}
+	\small % Cambiar el cuerpo del texto a 10 puntos
+	\tituloprincipal{Control Predictivo Para La Optimización Del PH De Jugo Encalado}
+	{Predictive Control For Optimization Of PH Of Limed Juice}
+	
+	
+	\begin{center}
+		\author[{Abraham Castillo$^{a}$ \\
+		\small $^a$Escuela de Posgrado, Universidad Nacional de Ingeniería, Lima, 01, Perú}
+	\end{center}
+
+
+	\section*{\centering\small Resumen} % Centrar el título del resumen
+	\begin{justify}
+		En el presente trabajo se detalla una metodología para el tratamiento de datos del sistema Scada (Piloto Ingenio X), la nor-malización y categorización de 6 variables, entrenamiento y validación de un modelo de control predictivo que permita la optimización del PH del jugo encalado de caña de un ingenio azucarero. Se realiza la optimización del PH de jugo encalado a través de la prueba de tres modelos: El primer modelo usando SVR, el Segundo modelo usando RBF y un tercer modelo usando DNN, los resultados óptimos se obtienen con el modelo de Redes Neuronales Profundas (DNN), así pasamos de un factor de correlación de 0.38 a 0.74 con un MSE de 11.84\%\. El uso de las Redes Neuronales Profundas aplicadas al control de procesos industriales nos permite visualizar un ajuste al espectro de variables para optimizar el valor del PH de jugo encalado.
+	\end{justify}
+	\vspace{0.1cm} % Reducir el espacio entre resumen y palabras clave	
+	\textbf{Palabras Clave:} Control de PH, Optimización, Control Predictivo, Machine Learning, Deep Neural Network.
+	
+	\section*{\centering\small Abstract} % Centrar el título del resumen
+	\begin{justify}
+		This paper details a methodology for the treatment of data from the Scada system (Ingenio X Pilot), the normalization and categorization of 6 variables, training and validation of a predictive control model that allows the optimization of the PH of the sugar cane limed juice of a sugar mill. The optimization of PH Limed Juice is carried out through the testing of three models: The first model using SVR, the second model using RBF and a third model using DNN, the optimal results are obtained with the Deep Neural Networks (DNN) model, thus going from a correlation factor of 0.38 to 0.74 with an MSE of 11.84%. The use of Deep Neural Networks applied to the control of industrial processes allows us to visualize an adjustment to the spectrum of variables to optimize the PH value of limed juice. 
+	\end{justify}
+	\vspace{0.1cm} % Reducir el espacio entre resumen y palabras clave	
+	\textbf{Keywords} PH Control, Optimization, Predictive Control, Machine Learning, Deep Neural Network.
+	
+		
+	% Inicio de contenido en dos columnas
+	\begin{multicols}{2}
+		
+		\setlength{\parindent}{15pt} % Ajuste de la sangría al inicio de los párrafos
+		
+		\section{Introducción}
+		El diseño y el análisis de los sistemas de control basados en la predicción para los procesos de neutralización del pH en los ingenios azucareros implican abordar la naturaleza dinámica y no lineal inherentes de estos procesos. Se han propuesto varias estrategias de control avanzadas para mejorar el rendimiento y la solidez de los sistemas de control del pH. Estas estrategias incluyen modelos neurodifusos, modelos de control predictivo no lineal (NMPC) y esquemas de control híbridos, cada uno de los cuales ofrece ventajas únicas a la hora de gestionar las complejidades de la neutralización del pH.
+		
+		(Mary et al., 2024) evalúan la eficacia de los controladores de orden fraccionado en comparación con los tradicionales para optimizar la gestión del pH en las aguas residuales industriales. Resultados: Se desarrolló un controlador integral predictivo proporcional de orden fraccionario (FOPPI), que incorporaba un predictor de Smith para compensar los tiempos muertos, lo que se tradujo en mejoras significativas en las métricas de control, como el tiempo de subida (32 s), el tiempo de estabilización (140 s), las oscilaciones \(2\%\) y el error absoluto \(171\).
+		
+		(Akshaykumar \&\ Durairaj, 2024) emplean un modelo LSSVMLH (Least Square Support Vector Machines-Laguerre Hammerstein), que logra una varianza contabilizada (VAF) del \(92,8186\%\) y un error cuadrático medio (MSE) de aproxima-damente el 0,5406, lo que apoya el desarrollo de controladores avanzados basados en modelos (MBC) para un control efectivo del pH de las aguas residuales industriales en tiempo real. Los análisis comparativos indican que el controlador de modelo interno no lineal de Hammerstein (HNIMC) y el controlador predictivo de modelo no lineal de Hammerstein (HNMPC) superan a los controladores PID tradicionales en la gestión de las complejidades de la neutralización del pH.
+		
+		(Li et al., 2023) presentan un método de control predictivo adaptativo sin modelo (MFAPC), que integra las características del control predictivo generalizado y el control adaptativo sin modelo (MFAC). Proponen un algoritmo mejorado de control predictivo IP adaptativo (IMFAPC) sin modelo para mejorar el rendimiento del control con componentes proporcionales e integrales. El IMFAPC aprovecha el MFAPC e integra un módulo PI para refinar las restricciones de entrada de control y mejorar el rendimiento en los sistemas retrasados. Los resultados de la simulación indican que el IMFAPC supera al MFAC y al MFAPC convencionales en cuanto a precisión, superación y solidez.
+		
+		(Wang et al., 2023) tratan los problemas de incertidumbre, falta de linealidad y alteraciones en el control del pH de las soluciones nutritivas en una fábrica de plantas. Se desarrolla un modelo dinámico del pH de las soluciones nutritivas, junto con un controlador adaptativo no lineal que incluye varios mecanismos de control predictivo. Los parámetros del controlador se adaptan mediante leyes de control predictivo generalizado (GPC). Se emplea un sistema de inferencia neurodifusa adaptativa (ANFIS) para estimar la dinámica no modelada, mitigando los efectos de no linealidad. Los resultados experimentales indican que la estrategia de control del PID arroja errores medios y estándar de 0,1388 y 0,4784. El controlador adaptativo no lineal muestra una mejora de los errores medios y estándar de 0,1046 y 0,3009. Los resultados de la simulación revelan que el método propuesto gestiona eficazmente escenarios complejos.
+		
+		(Durairaj et al., 2023) desarrollan una red de convolución temporal profunda (TCN) para capturar la dinámica de neu-tralización del pH. La metodología utiliza una estrategia de convolución causal unidimensional dentro de un marco de apren-dizaje residual. Los análisis de simulación se realizan en Python y se centran en un proceso de pH de un solo tanque y en un proceso de pH de una planta de tratamiento de efluentes. El marco TCN superó a las arquitecturas LSTM y MLP en cuanto a precisión y eficiencia de entrenamiento. Además, se diseñan esquemas de control predictivo basados en los modelos TCN y LSTM, que demuestran un rendimiento de control superior con TCN.
+		
+		(Wang et al., 2024) abordan los desafíos del retraso y la inercia en el sistema de control del pH de la desulfuración del yeso húmedo en las centrales térmicas al proponer una estrategia de control predictivo en cascada de varios pasos que utiliza me-canismos de derivados integrales proporcionales (PID). Los resultados indican que este novedoso enfoque mejora significati-vamente la precisión y la estabilidad del control del pH en comparación con los métodos tradicionales, lo que mejora la eficiencia general de la desulfuración.
+		
+		El modelo Hammerstein de Laguerre Least Square Support Vector Machines (LLSSVM) se utiliza para implementar un NMPC eficiente, que supera a los modelos lineales en términos de error cuadrático medio (MSE) y varianza contabilizada (VAF) (Naregalkar \&\ D., 2022).
+		
+		(Talha, Akca., Cenk, Ulu., S.T., Obut., 2023) emplean un diseño de controlador basado en modelos neurodifusos inversos (NFMBC) para controlar un proceso de neutralización del pH, utilizando modelos neurodifusos directos e inversos construidos a partir de datos de entrada y salida recopilados a través de una señal de excitación adecuada. Este enfoque tiene como objetivo abordar las altas no linealidades del proceso de neutralización del pH.
+		
+		(Xu et al., 2022) exploraron la implementación de modelos de aprendizaje automático (ML) para la predicción del pH y el control de la dosificación de cal, y evaluó el rendimiento de ocho modelos mediante el análisis de correlación, la validación cruzada y la búsqueda en cuadrículas. Los resultados indicaron que las técnicas de aprendizaje automático, en particular las técnicas XGBoost y random forest, pueden mejorar sustancialmente la regulación de la dosificación de sustancias químicas en el tratamiento de aguas residuales, lo que facilita la conservación de los recursos.
+		
+		Según (Sena et al., 2021), la eficacia de los controladores predictivos de modelos (MPC) está estrechamente vinculada a la precisión del modelo predictivo empleado. Los sistemas no lineales, como los reactores de neutralización, plantean desafíos únicos para el desarrollo de los MPC, ya que los modelos lineales pueden no representar suficientemente el proceso en diversas condiciones de operación. En su estudio presenta las redes neuronales artificiales (ANN) como modelos de predicción adaptables, que pueden entrenarse para emular el comportamiento de los procesos, mediante la implementación de un algoritmo de adaptación en tiempo real basado en el filtro de Kalman (EKF) extendido para mejorar la precisión de la predicción durante la operación. El MPC adaptativo basado en ARN demostró una reducción sustancial del error de pH, en un \(64,3\%\), lo que de-muestra su capacidad para mantener el control en procesos altamente no lineales y, al mismo tiempo, mitigar las oscilaciones y garantizar el cumplimiento de los puntos de ajuste en las aplicaciones industriales.
+		
+		(Panjapornpon et al., 2022), presentan un sistema de control de aprendizaje por refuerzo (RL) que utiliza el algoritmo de gradiente político determinista profundo (DDPG), que se puede adaptar para el control autónomo del pH en procesos como la galvanoplastia y el tratamiento de aguas residuales. Al abordar la dinámica altamente no lineal de la regulación del pH, los agentes multiDDPG propuestos pueden gestionar eficazmente el control del pH y del nivel de líquido, superando así a los controladores proporcionales integrales tradicionales. Este enfoque, validado mediante simulaciones, demuestra su potencial para mejorar el control del pH en la industria de la galvanoplastia, garantizar el cumplimiento de las normas ambientales y mejorar la eficiencia de los procesos.
+		
+		(Otálora et al., 2023) emplean redes neuronales artificiales (ANN) como técnica de modelado para caracterizar la dinámica del pH en los reactores de canalización para cultivos de agua dulce y aguas residuales. Los modelos ANN están diseñados para predecir los perfiles de pH basándose en datos medibles del proceso, como la inyección de CO2, la radiación solar y el nivel del agua, lo que demuestra la capacidad de adaptarse a problemas complejos y no lineales. El procesamiento de datos en el estudio se divide en dos partes: la selección del predictor del modelo y el filtrado de datos. Los predictores se eligen cuidadosamente para garantizar que proporcionan información completa sobre el estado del sistema sin aumentar excesivamente el tamaño del modelo, lo que podría provocar tiempos de entrenamiento más prolongados y predicciones menos precisas.
+		
+		A diferencia de las estrategias de control avanzadas analizadas, los métodos tradicionales de control lineal pueden tener dificultades con la dinámica no lineal de los procesos de neutralización del pH. Estos métodos a menudo requieren un ajuste exhaustivo y es posible que no brinden el mismo nivel de solidez y adaptabilidad que los enfoques más sofisticados descritos en los documentos. Sin embargo, pueden seguir siendo útiles en sistemas más simples o como base para compararlos con técnicas más avanzadas.
+		
+					
+		\section{Antecedentes de la investigación relacionados a la industria del azúcar}
+		
+		Se realizó la búsqueda de la literatura con relación a los términos "PH" AND "Control" AND ("machine learning" OR "predictive") AND "Sugar" en la base de Scopus, lo cual nos arrojó en el VOSviewer una baja interrelación entre el control predictivo y PH según Figura 1:\\
+		
+		\vspace{-0.5cm} % Reducir espacio antes de la figura
+		\begin{figure}[H] % La opción [H] fuerza la ubicación exacta
+			\captionsetup{justification=raggedright, singlelinecheck=false, labelformat=empty} % Ajuste del título a la izquierda
+			\caption{\textbf{Figura 1}.\\Relación al termino control predictivo y PH.}
+			\includegraphics[width=\linewidth]{PH1_A.png} % Ajustar al ancho de la columna
+			\caption*{\textit{}}
+		\end{figure}
+		\vspace{-0.5cm} % Reducir espacio después de la figura
+		
+		De la misma manera, se encontró una relación baja con respecto a los años recientes de publicación de los artículos rela-cionados con los términos de búsqueda mencionados, como se muestra en la Figura 2.\\
+		
+		\vspace{-0.5cm} % Reducir espacio antes de la figura  				
+		\begin{figure}[H] % La opción [H] fuerza la ubicación exacta
+			\captionsetup{justification=raggedright, singlelinecheck=false, labelformat=empty} % Ajuste del título a la izquierda
+			\caption{\textbf{Figura 2}.\\Relación al termino control predictivo y PH por año.}
+			\includegraphics[width=\linewidth]{PH1_B.png} % Ajustar al ancho de la columna
+			\caption*{\textit{}}
+		\end{figure}
+		\vspace{-0.5cm} % Reducir espacio después de la figura
+		
+		
+		 (Sunori et al., 2016), utilizan el método de truncamiento por equilibrio de raíces cuadradas para reducir el orden del modelo FOPDT del proceso de neutralización del pH en los ingenios azucareros tras obtener su aproximación de Pade. Diseñan y comparan el rendimiento de tres tipos de controladores: Ziegler-Nichols (ZN), Internal Model Control (IMC) e IMC optimizado mediante un algoritmo genético (GA-IMC) para el modelo de orden reducido.
+		 
+		 (Sunori et al., 2021), desarrollan un sistema de control PI (proporcional-integral) para el proceso de neutralización del pH en un ingenio azucarero, que es esencial para lograr el valor de pH deseado del jugo crudo. Para mejorar la respuesta del sistema de control, se emplean técnicas de computación blanda, como el algoritmo genético (GA) y el recocido simulado (SA), y se compara el rendimiento de todos los controladores diseñados.
+		 
+		 (Palacio-Morales et al., 2021), presentan una metodología para optimizar el control predictivo no lineal (NMPC) basado en modelos que utiliza el algoritmo de optimización de búsqueda de patrones (PSM) en el control del pH de la alcalinización del jugo de azúcar. La integración de los sistemas de inferencia difusa T-S de Takagi-Sugeno en la identificación de modelos, junto con el PSM para ajustar los parámetros, mejora significativamente la precisión en estado estacionario y reduce la incertidumbre del modelo en comparación con las técnicas de optimización alternativas.
+		 
+		 (Rajalakshmi et al., 2022), utilizan un algoritmo de transición de estado (STA) para mejorar la precisión de los parámetros del sistema identificados mediante el proceso normal de identificación del sistema, específicamente para el proceso de clari-ficación no lineal en la producción de azúcar. Se emplean algoritmos metaheurísticos como el algoritmo genético (GA), la optimización por enjambres de partículas (PSO) y el algoritmo de transición de estados (STA) para evaluar y generar el modelo más preciso del proceso de clarificación, que capture sus principales características dinámicas.
+		 
+		 (Sunori et al., 2022), emplean un control sólido basado en la técnica de modelado de bucle infinito en H para diseñar el controlador del sistema de control del pH en la refinería de azúcar, además, el documento utiliza el control digital mediante la técnica de control predictivo por modelos (MPC) para diseñar otro controlador para el mismo sistema de control del pH, lo que permite realizar un análisis comparativo de las respuestas de ambos sistemas de control a los puntos de ajuste.
+		 
+		 (Rackemann \&\ Marasinghege, 2024) exponen en su investigación que, durante la evaporación del jugo, la sacarosa puede degradarse debido a variables como el calor, el pH, el tiempo de residencia y el contenido de sustancias secas, con mecanismos de control efectivos disponibles mediante el diseño del proceso y la optimización del pH. Un estudio realizado en una fábrica demostró que existe una fuerte correlación entre las pérdidas de sacarosa medidas y los modelos predictivos, lo que permitió realizar simulaciones de estrategias de control del pH que pusieron de manifiesto los importantes beneficios potenciales de minimizar la degradación de la sacarosa en el procesamiento posterior.
+		 
+		 Según (P. Rein, 2007), el valor optimo del PH de jugo encalado debe estar en un rango de 7.2 a 7.3 con lo cual se logra una pérdida o destrucción de la Sacarosa presente en el jugo encalado. La Sacarosa es el compuesto cristalizable que constituye el azúcar comercial de un Ingenio Azucarero.		  	
+		
+		\section{Técnicas predictivas y redes neuronales artificiales}
+		\subsection{Técnicas integradas de la optimización y los métodos de Machine Learning}
+		En la publicación de (Alabi et al., 2022a) se expone una revisión sobre las técnicas integradas de la optimización y los métodos de Machine Learning para modelar, predecir y tomar decisiones sobre los sistemas de energía integrados, así tenemos:\\
+		
+		Redes Neurales Artificiales (ANN): Son un tipo de modelo de aprendizaje automático que puede aprender patrones y relaciones complejas en los datos, lo que los hace adecuados para modelar sistemas de energía complejos.
+		
+		Perceptrones Multilayer (MLP): Un tipo específico de red neural que consiste en múltiples capas de neuronas, permi-tiéndoles aprender patrones complejos y relaciones en los datos.
+		
+		Extreme Learning Machines (ELM): Un modelo de aprendizaje automático que puede aprender de un pequeño número de puntos de datos etiquetados, lo que los hace adecuados para modelar sistemas energéticos a gran escala.
+		
+		Soporte de máquinas vectoriales (SVM): Un modelo de aprendizaje automático que puede manejar relaciones lineales y no lineales en los datos, lo que los hace adecuados para modelar sistemas de energía complejos.
+		
+		Wavelet Neural Networks (WNN): Un modelo de aprendizaje automático que combina las ventajas de la descomposición de las ondas y las redes neuronales, lo que las convierte en adecuadas para modelar sistemas energéticos complejos.
+		
+		Sistemas de Inferencia Neuro-Fuzzy Adaptativos (ANFIS): Un modelo de aprendizaje automático que combina las ventajas de las redes neuronales y la lógica fuzzy, por lo que son adecuados para modelar sistemas energéticos complejos.
+		
+		Árboles de decisión: Un modelo de aprendizaje automático que puede tomar decisiones basadas en ciertas condiciones, lo que las hace adecuadas para modelar la adopción de decisiones en los sistemas energéticos.
+		
+		Deep Learning: Una técnica de aprendizaje automático que utiliza múltiples capas de neuronas para aprender patrones y relaciones complejas en los datos, lo que los hace adecuados para modelar sistemas de energía complejos.
+		
+		Métodos de ensamblaje: Técnica de aprendizaje automático que combina las predicciones de varios modelos para me-jorar su precisión, por lo que son adecuados para modelar sistemas energéticos complejos.
+		
+		Modelos de ML híbridos: Un modelo de aprendizaje automático que combina las ventajas de diferentes técnicas de Machine Learning, lo que los convierte en adecuados para modelar sistemas de energía complejos.
+
+		Según lo descrito por (Kulkarni \&\ Satapathy, 2020) y (Alabi et al., 2022b) en la Tabla 1 detallamos la relación de técnicas y algoritmos desde inteligencia artificial donde se clasifica como una categoría a Machine Learning.
+		
+	\end{multicols}
+		
+		
+		
+		\begin{table}[H] % Controla la posición exacta de la tabla
+			\captionsetup{justification=raggedright, singlelinecheck=false, labelformat=empty} % Título a la izquierda
+			\caption{\textbf{Tabla 1}.\\
+			Algoritmos de IA por Categoría.} % Título alineado a la izquierda
+			\vspace{0.3cm} % Espacio entre título y tabla
+			
+			\begin{tabularx}{\textwidth}{X X X} % Sin bordes verticales
+				\hline
+				\textbf{Categoría Principal} & \textbf{Subcategoría} & \textbf{Algoritmos} \\
+				\hline
+				Machine Learning (ML) & Supervised Learning & Linear Regression, Logistic Regression, Decision Trees, Random Forest, SVM, k-NN \\
+				& Unsupervised Learning & K-Means Clustering, Hierarchical Clustering, PCA, Association Rule Learning \\
+				& Semi-Supervised Learning & Self-training, Label Propagation \\
+				& Ensemble Learning & Bagging, AdaBoost, GBM, XGBoost, Stacking, Random Forest \\
+				Deep Learning (DL) & ANN & Multilayer Perceptron (MLP) \\
+				& CNN & Convolutional Neural Networks \\
+				& RNN & LSTM, GRU \\
+				& GANs & Generative Adversarial Networks \\
+				& DQN & Deep Q-Networks \\
+				& Transformer & Transformer-based Models \\
+				Reinforcement Learning (RL) & Q-Learning & Variants of Q-Learning \\
+				& Policy Gradient Methods & PPO, TRPO \\
+				& Actor-Critic Methods & A2C, DDPG \\
+				Ensemble Learning & Bagging & Bootstrap Aggregating \\
+				& Boosting & AdaBoost, GBM, XGBoost \\
+				& Stacking & Stacked Generalization \\
+				\hline
+			\end{tabularx}
+			
+			\caption*{\textit{Nota.} Adaptado de: A review on the integrated optimization techniques and machine learning approaches for modeling, prediction, and decision making on integrated energy systems y Optimization in Machine Learning and Applications.}
+		\end{table}
+		
+
+% Inicio de contenido en dos columnas
+	\begin{multicols}{2}		
+
+		\setlength{\parindent}{15pt} % Ajuste de la sangría al inicio de los párrafos
+
+		\subsection{Redes Neuronales Artificiales: Tipos, Formulación Matemática y Aplicaciones}
+		
+		Según (Khosla, A., Chatterjee, P., Ali, I., \&\ Joshi, D. (Eds.), 2023)  las ANN son estructuras computacionales eficientes formadas por varios elementos informáticos básicos conectados entre sí para realizar tareas similares a las que llevan a cabo los cerebros biológicos. La capacidad de las ANN para aprender y generalizar a nuevas situaciones a partir de una colección de datos de entrenamiento es una de sus características más importantes. Modifican los pesos de las conexiones entre neuronas para garantizar la exactitud de las activaciones finales de salida. Son extremadamente tolerantes a los fallos. Existe una gran variedad de arquitecturas de ANN. La Figura 3 muestra una estructura neuronal estándar.
+		
+		\vspace{-0.5cm} % Reducir espacio antes de la figura
+		\begin{figure}[H] % La opción [H] fuerza la ubicación exacta
+			\captionsetup{justification=raggedright, singlelinecheck=false, labelformat=empty} % Ajuste del título a la izquierda
+			\caption{\textbf{Figura 3}.\\“Categories of optimization algorithms” [Categorías de algoritmos de optimización].}
+			\includegraphics[width=\linewidth]{NEURONA1.png} % Ajustar al ancho de la columna
+			\caption*{\textit{Tomado del libro “Optimization Techniques in Engineering” [Técnicas de optimización en ingeniería].}}
+		\end{figure}
+		\vspace{-0.5cm} % Reducir espacio después de la figura	
+		
+		
+				
+		Según (Haykin \&\ Haykin, 2009) y (Mirjalili, 2019) Las redes neuronales artificiales son modelos matemáticos inspirados en el funcionamiento del cerebro humano. Estas redes están compuestas por capas de neuronas conectadas por pesos, permitiendo que las señales fluyan a través de la red para realizar tareas específicas, como clasificación y predicción. Existen varios tipos de redes, cada uno con su propia arquitectura y aplicaciones particulares. A continuación, se detalla la formulación matemática y las características fundamentales de las principales redes neuronales.
+
+	
+		\textbf{Feedforward Neural Network (FNN)}
+		Las Redes Neuronales Feedforward (FNN) son un tipo de red neuronal en la que las conexiones entre las neuronas no forman ciclos. La información fluye en una sola dirección: desde la capa de entrada, pasando por las capas ocultas, hasta la capa de salida. Estas redes son ampliamente utilizadas en tareas de clasificación y regresión debido a su simplicidad y eficiencia.
+		
+		Las **FNN evolutivas** aplican algoritmos evolutivos para optimizar los pesos y sesgos de la red, evitando problemas como el estancamiento en óptimos locales, típico del entrenamiento con retropropagación (Backpropagation).
+		
+		\vspace{0.5cm}
+		
+		\textit{Estructura:}  
+		Una FNN con una capa oculta consta de:
+		\begin{itemize}
+			\item \textit{Capa de entrada:} Con \(n\) neuronas de entrada, donde cada neurona representa una característica del vector de entrada \(X_i\).
+			\item \textit{Capa oculta:} Con \(m\) neuronas. Cada conexión entre las neuronas de entrada y las ocultas tiene un peso asociado \(W_{ij}\), y cada neurona oculta tiene un sesgo \(\theta_j\).
+			\item \textit{Capa de salida:} Genera la salida final mediante la combinación de las salidas de las neuronas ocultas.
+		\end{itemize}
+		
+		\vspace{0.5cm}
+		
+		\textit{Formulación Matemática:}
+		
+		\textit{Cálculo de la entrada ponderada para las neuronas ocultas:}
+		\begin{equation}
+			s_j = \sum_{i=1}^{n} W_{ij} X_i - \theta_j, \quad j = 1, 2, \ldots, m
+			\tag{1}
+		\end{equation}
+		Donde \(W_{ij}\) es el peso de la conexión entre la neurona de entrada \(i\) y la neurona oculta \(j\), y \(\theta_j\) es el sesgo de la neurona oculta \(j\).
+		
+		\textit{Cálculo de la salida de las neuronas ocultas:}
+		\begin{equation}
+			S_j = \frac{1}{1 + e^{-s_j}}, \quad j = 1, 2, \ldots, m
+			\tag{2}
+		\end{equation}
+		
+		\textit{Cálculo de la entrada ponderada para las neuronas de salida:}
+		\begin{equation}
+			o_k = \sum_{j=1}^{m} w_{jk} S_j - \theta'_k, \quad k = 1, 2, \ldots, p
+			\tag{3}
+		\end{equation}
+		Donde \(w_{jk}\) es el peso de la conexión entre la neurona oculta \(j\) y la neurona de salida \(k\), y \(\theta'_k\) es el sesgo de la neurona de salida \(k\).
+		
+		\textit{Cálculo de la salida final:}
+		\begin{equation}
+			O_k = \frac{1}{1 + e^{-o_k}}, \quad k = 1, 2, \ldots, p
+			\tag{4}
+		\end{equation}
+		
+		\vspace{0.5cm}
+		
+		\textit{Optimización Evolutiva:}  
+		Las FNN evolucionativas utilizan algoritmos como la optimización mediante el **Grey Wolf Optimizer (GWO)** para ajustar los pesos y sesgos, buscando minimizar el error de predicción y mejorar la precisión. El GWO es capaz de evitar los óptimos locales que pueden ocurrir con algoritmos de retropropagación tradicionales.
+		
+		\vspace{0.5cm}
+		
+		\textit{Aplicaciones:}  
+		Las FNN tienen múltiples aplicaciones, entre ellas:
+		\begin{itemize}
+			\item \textit{Clasificación}: Identificación de clases en conjuntos de datos complejos.
+			\item \textit{Regresión}: Predicción de valores continuos a partir de datos de entrada.
+			\item \textit{Reconocimiento de patrones}: Uso en tareas como el reconocimiento de voz e imágenes.
+			\item \textit{Optimización}: Utilización de algoritmos evolutivos para resolver problemas complejos de optimización.
+\end{itemize}
+		
+		
+		
+		\vspace{0.5cm}
+		
+		\textbf{Multi-Layer Perceptron (MLP)}			
+		Un Multi-Layer Perceptron (MLP) es una red neuronal perteneciente a la familia de redes feedforward. Se compone de múltiples capas: una capa de entrada, al menos una capa oculta, y una capa de salida. Cada neurona en las capas está conectada mediante pesos, y cada neurona tiene un sesgo que ajusta su salida. Las conexiones entre las capas son unidireccionales.
+		
+		\vspace{0.5cm}
+		
+		\textit{Formulación Matemática:}
+		
+		\textit{Cálculo de la suma ponderada en la capa oculta:}
+		\begin{equation}
+			s_j = \sum_{i=1}^{n} W_{ij} X_i - \theta_j, \quad j = 1, 2, \ldots, h
+			\tag{5}
+		\end{equation}
+		Donde:
+		\begin{itemize}
+			\item \(W_{ij}\) es el peso de la conexión entre la neurona \(i\) de entrada y la neurona \(j\) de la capa oculta.
+			\item \(X_i\) es la entrada \(i\)-ésima.
+			\item \(\theta_j\) es el sesgo de la neurona \(j\) en la capa oculta.
+		\end{itemize}
+		
+		\textit{Función de activación de las neuronas ocultas:}
+		\begin{equation}
+			S_j = \frac{1}{1 + e^{-s_j}}, \quad j = 1, 2, \ldots, h
+			\tag{6}
+		\end{equation}
+		
+		\textit{Cálculo de la salida ponderada en la capa de salida:}
+		\begin{equation}
+			o_k = \sum_{j=1}^{h} w_{jk} S_j - \theta'_k, \quad k = 1, 2, \ldots, m
+			\tag{7}
+		\end{equation}
+		Donde:
+		\begin{itemize}
+			\item \(w_{jk}\) es el peso de la conexión entre la neurona \(j\) de la capa oculta y la neurona \(k\) de la capa de salida.
+			\item \(\theta'_k\) es el sesgo de la neurona \(k\) en la capa de salida.
+		\end{itemize}
+		
+		\textit{Función de activación en la capa de salida:}
+		\begin{equation}
+			O_k = \frac{1}{1 + e^{-o_k}}, \quad k = 1, 2, \ldots, m
+			\tag{8}
+		\end{equation}
+		
+		\vspace{0.5cm}
+		
+		\textit{Entrenamiento:}  
+		El entrenamiento de un MLP implica la optimización de los pesos y sesgos para minimizar el error en la salida, utilizando algoritmos como el descenso por gradiente. El objetivo es ajustar los parámetros para obtener resultados precisos a partir de las entradas dadas.
+		
+		\vspace{0.5cm}
+		
+		\textit{Aplicaciones:}  
+		Los MLP son ampliamente utilizados en tareas de clasificación y regresión, donde se requiere modelar relaciones no lineales complejas. La combinación de múltiples capas y funciones de activación no lineales permite a los MLP aprender patrones complejos en los datos.
+
+
+		
+		
+		\textbf{Radial Basis Function Network (RBF)}  
+		Las RBF utilizan funciones gaussianas para medir la proximidad entre las entradas y los centros de las neuronas ocultas.
+		
+		\textit{Estructura:}
+		\begin{itemize}
+			\item {Capa de entrada:} Contiene \(m_0\) neuronas, donde \(m_0\) es la dimensión del vector de entrada \(x \in \mathbb{R}^{m_0}\).
+			\item {Capa oculta:} Contiene \(N\) neuronas ocultas, centradas en puntos \(c_j\). Cada neurona aplica una función de activación gaussiana.
+			\item {Capa de salida:} Genera una combinación lineal de las salidas de las neuronas ocultas, proporcionando el resultado \(y\).
+		\end{itemize}
+		
+		\textit{Formulación Matemática:}
+		
+		\textit{Función de activación gaussiana:}
+		\begin{equation}
+			\phi_j(x) = \exp\left(-\frac{\|x - c_j\|^2}{2\sigma_j^2}\right), \quad j = 1, 2, \ldots, N \tag{9}
+		\end{equation}
+		Donde \(x\) es el vector de entrada, \(c_j\) es el centro de la \(j\)-ésima neurona, y \(\sigma_j\) define la amplitud de la función.
+		
+		\textit{Salida final:}
+		\begin{equation}
+			y_i = \sum_{j=1}^{N} \omega_{ji} \phi_j(x), \quad i = 1, 2, \ldots, m \tag{10}
+		\end{equation}
+		Donde \(\omega_{ji}\) es el peso entre la \(j\)-ésima neurona oculta y la \(i\)-ésima salida.
+		
+		\textit{Aplicaciones:}
+		\begin{itemize}
+			\item {Clasificación:} Separación de datos con fronteras no lineales.
+			\item {Clustering:} Agrupación basada en proximidad.
+			\item {Interpolación:} Aproximación de funciones continuas.
+			\item {Detección de anomalías:} Identificación de patrones atípicos.
+		\end{itemize}
+		
+		\vspace{0.5cm}
+		
+		\textbf{Deep Neural Network (DNN)}  
+		Las DNN cuentan con múltiples capas ocultas que capturan estructuras jerárquicas complejas, esenciales en el aprendizaje profundo.
+		
+		\textit{Cálculo en capas profundas:}
+		\begin{equation}
+			s_k = \sum_{j=1}^{h} (w_{jk} S'_j) - \theta'_k \tag{11}
+		\end{equation}
+		
+		\textit{Función de activación ReLU:}
+		\begin{equation}
+			S_k = \max(0, s_k) \tag{12}
+		\end{equation}
+		
+		Aplicaciones: visión por computadora, procesamiento del lenguaje natural y sistemas de recomendación.
+		
+
+		Según (Martins \&\ Ning, 2021), las redes neuronales profundas (Deep Neural Networks: DNN) pueden utilizarse para aproximar simulaciones altamente no lineales en las que no necesitamos proporcionar una forma paramétrica. Las redes neuronales siguen los mismos pasos básicos descritos para otros modelos sustitutos, pero con un modelo único que conduce a enfoques especializados para el cálculo derivado y la estrategia de optimización. Las redes neuronales imitan vagamente el cerebro, que consiste en una vasta red de neuronas. En las redes neuronales, cada neurona es un nodo que representa una función simple. Una red define cadenas de estas funciones simples para obtener funciones compuestas mucho más complejas. Por ejemplo, tres funciones simples, \(f^{(1)}, f^{(2)}, f^{(3)}\), pueden encadenarse en la función compuesta:
+		
+		\begin{equation}
+			f(x) = f^{(3)}\left( f^{(2)}\left( f^{(1)}(x) \right) \right) \tag{13}
+		\end{equation}
+		
+		Aunque cada función sea simple, la función compuesta puede expresar un comportamiento complejo. Las redes neuronales recurrentes incluyen conexiones de realimentación. La figura 4 muestra un diagrama de una red neuronal. Cada nodo representa una neurona. Las neuronas están conectadas entre capas consecutivas, formando una red densa. La primera capa es la capa de entrada, la última es la capa de salida y las del medio son las capas ocultas.
+		
+		El número total de capas se denomina profundidad de la red. Las redes neuronales tienen muchas capas, lo que permite modelar comportamientos complejos.
+
+		Aunque cada función sea simple, la función compuesta puede expresar un comportamiento complejo. Las redes neu-ronales recurrentes incluyen conexiones de realimentación. La figura 4 muestra un diagrama de una red neuronal. Cada nodo representa una neurona. Las neuronas están conectadas entre capas consecutivas, formando una red densa. La primera capa es la capa de entrada, la última es la capa de salida y las del medio son las capas ocultas.
+		El número total de capas se denomina profundidad de la red. Las redes neuronales tienen muchas capas, lo que permite modelar comportamientos complejos.\\		
+	
+		
+		\vspace{-0.5cm} % Reducir espacio antes de la figura
+		\begin{figure}[H] % H para forzar la ubicación exacta
+			\captionsetup{justification=raggedright, singlelinecheck=false, labelformat=empty} % Título alineado a la izquierda
+			\caption{\textbf{Figura 4}.\\ Deep neural network with two hidden layers [Red neuronal profunda con dos capas ocultas].}
+			\centering
+			% Incluir la imagen con opciones de alta calidad
+			\includegraphics[width=\linewidth, keepaspectratio=true]{NEURONA2.jpg}
+			\caption*{\textit{Tomado del libro “Engineering Design Optimization” [Optimización del diseño de ingeniería].}}
+		\end{figure}
+		\vspace{-0.5cm} % Reducir espacio después de la figura	
+	
+		Considere una neurona en la capa k. Esta neurona está conectada a muchas neuronas de la capa anterior (k-1) (véase la primera parte de la figura 5). Es crucial seleccionar una estructura funcional para cada neurona de la capa que incorpore los valores de la capa anterior como entradas. La concatenación de funciones lineales simplemente produciría otra función lineal. En consecuencia, ciertas capas requieren la utilización de funciones no lineales.
+		\\
+		\\
+					
+		\vspace{-0.5cm} % Reducir espacio antes de la figura
+		\begin{figure}[H] % H para forzar la ubicación exacta
+			\captionsetup{justification=raggedright, singlelinecheck=false, labelformat=empty} % Título alineado a la izquierda
+			\caption{\textbf{Figura 5}.\\ Typical functional form for a neuron in the neural net.}
+			\centering
+			% Incluir la imagen con opciones de alta calidad
+			\includegraphics[width=\linewidth, keepaspectratio=true]{NEURONA3.png}
+			\caption*{\textit{Tomado del libro “Engineering Design Optimization” [Optimización del diseño de ingeniería].}}
+		\end{figure}
+		\vspace{-0.5cm} % Reducir espacio después de la figura	
+		
+		
+		Las capas inicial y final pueden percibirse como las entradas y salidas de un modelo alternativo. Cada neurona individual que se encuentra dentro de la capa oculta significa una función. En consecuencia, el resultado de una neurona es un valor numérico, lo que permite representar toda una capa como un vector denominado $\mathbf{x}$. Representamos el vector de valores de la capa $k$ por $\mathbf{x}^{(k)}$, y el valor de la $j$-ésima neurona en la capa $k$ por $x^{(k)}_j$.
+		
+		\vspace{0.5cm}
+		
+		La opción más frecuente para las capas ocultas es una sucesión de funciones lineales seguidas de una secuencia de funciones que generan no linealidad. Una neurona dentro de la capa lineal genera la siguiente variable intermedia, según la ecuación 2:
+		
+		\begin{equation}
+			z = \sum_{j=1}^{n} w_j \, x_j^{(k-1)} + b \tag{14}
+		\end{equation}
+		
+		En la forma de vector:
+		
+		\begin{equation}
+			z = \mathbf{w}^T \mathbf{x}^{(k-1)} + b \tag{15}
+		\end{equation}
+		
+			
+		El primer término es una suma ponderada de los valores de las neuronas de la capa anterior. El vector $\mathbf{w}$ contiene los pesos. El término $b$ es el sesgo, que es una compensación que escala la importancia de la salida global.
+		
+		Estos dos términos son análogos a los pesos utilizados en la sección anterior, pero con el término constante separado por conveniencia. La segunda columna de la figura 5 ilustra la capa lineal (suma y sesgo).
+		
+		A continuación, pasamos $z$ a través de una función de activación, que llamamos $a(z)$. Históricamente, una de las funciones de activación más comunes ha sido la función sigmoidea:
+		
+		\begin{equation}
+			a(z) = \frac{1}{1 + e^{-z}} \tag{16}
+		\end{equation}
+		
+		Esta función se muestra en la figura 3. La función sigmoidea produce valores entre 0 y 1, de modo que las entradas negativas grandes producen salidas insignificantes (cercanas a 0), y las entradas positivas grandes producen salidas cercanas a 1.
+		
+		Combinando la función lineal con la función de activación se obtiene la salida de la $j$-ésima neurona:
+		
+		\begin{equation}
+			x^{(k)}_j = a\left( \mathbf{w}^T \mathbf{x}^{(k-1)} + b_j \right) \tag{17}
+		\end{equation}
+		
+		Para calcular las salidas de todas las neuronas de esta capa, los pesos $\mathbf{w}$ de una neurona forman una fila en una matriz de pesos $W$ y podemos escribir:
+	
+
+		Para calcular las salidas de todas las neuronas de esta capa, los pesos $\mathbf{w}$ de una neurona forman una fila en una matriz de pesos $\mathbf{W}$ y podemos escribir:
+		
+		\begin{equation}
+			\mathbf{x}^{(k)} =
+			a \left(
+			\mathbf{W}
+			\begin{pmatrix}
+				x^{(k-1)}_1 \\
+				x^{(k-1)}_2 \\
+				\vdots \\
+				x^{(k-1)}_{n_{k-1}}
+			\end{pmatrix}
+			+
+			\begin{pmatrix}
+				b_1 \\
+				b_2 \\
+				\vdots \\
+				b_{n_k}
+			\end{pmatrix}
+			\right)
+			\tag{18}
+		\end{equation}
+		
+		La función de activación se aplica por separado para cada fila. La siguiente ecuación es más explícita (donde $\mathbf{w}_j$ es la $j$-ésima fila de $\mathbf{W}$):
+		
+		\begin{equation}
+			x^{(k)}_j = a \left( \mathbf{w}_j^T \mathbf{x}^{(k-1)} + b_j \right) \tag{19}
+		\end{equation}
+		
+		Esta red neuronal está ahora parametrizada por una serie de pesos. Al igual que otros modelos sustitutos, debemos determinar el valor óptimo de estos parámetros (es decir, entrenar la red) utilizando datos de entrenamiento.
+	
+		\textbf{Índices de rendimiento}  
+
+		Según (Khosla, A., Chatterjee, P., Ali, I., \&\ Joshi, D. (Eds.), 2023); se menciona los principales índices de rendimiento:
+		
+		Error cuadrático medio de la regresión (RMSE): Se utiliza popularmente con fines de regresión y puede considerarse como la raíz de la diferencia cuadrática media entre el valor objetivo y el valor previsto.
+		
+		Error cuadrático medio (ECM): Es la media de la diferencia al cuadrado entre el valor objetivo y el valor previsto.
+		
+		{$R^2$ (R-cuadrado)}: La métrica da la comparación de nuestro modelo con una línea de base que es constante. 
+		Esta línea de base se selecciona tomando la media y trazando una línea en la media. La $R^2$ será siempre 1 o inferior.
+
+		Exactitud (Accuracy): Porcentaje de predicciones correctas sobre el total de predicciones.
+		
+		Precisión (Precision): Proporción de verdaderos positivos entre todas las predicciones positivas.
+
+		\section{Metodología empleada, caso Ingenio X}
+		
+		Primero se procedió de a definir el volumen de control y variables que influyen en el valor del ph de jugo encalado, tal como se muestra en la figura 6.\\
+		
+		
+		\vspace{-0.5cm} % Reducir espacio antes de la figura
+		\begin{figure}[H] % H para forzar la ubicación exacta
+			\captionsetup{justification=raggedright, singlelinecheck=false, labelformat=empty} % Título alineado a la izquierda
+			\caption{\textbf{Figura 6}.\\ Diagrama de proceso de control de PH de jugo encalado.}
+			\centering
+			% Incluir la imagen con opciones de alta calidad
+			\includegraphics[width=\linewidth, keepaspectratio=true]{DIAGRAMA.png}
+			\caption*{\textit{Nota. Elaboración propia.}}
+		\end{figure}
+		\vspace{-0.5cm} % Reducir espacio después de la figura	
+		
+		Segundo, se procedió con la extracción y el tratamiento de datos del sistema Scada correspondiente al proceso, para un espacio de tiempo definido (Datos Ingenio X), la normalización y categorización de las 7 variables mostradas en la figura 6, entrenamiento y validación de un modelo de control predictivo que permita la optimización del ph de jugo encalado. En la Figura 7 se muestra el procedimiento de trabajo propuesto.\\
+		
+		\vspace{-0.5cm} % Reducir espacio antes de la figura
+		\begin{figure}[H] % H para forzar la ubicación exacta
+			\captionsetup{justification=raggedright, singlelinecheck=false, labelformat=empty} % Título alineado a la izquierda
+			\caption{\textbf{Figura 7}.\\ Procedimiento de trabajo.}
+			\centering
+			% Incluir la imagen con opciones de alta calidad
+			\includegraphics[width=\linewidth, keepaspectratio=true]{PROCESO.png}
+			\caption*{\textit{Nota. Elaboración propia.}}
+		\end{figure}
+		\vspace{-0.5cm} % Reducir espacio después de la figura	
+				
+
+		Se procedió a crear códigos base (Scripts de Python) que implementen los modelos de optimización, seguimos los siguientes pasos:
+		
+		•	Preparación de los datos: Carga y preprocesamiento de los datos de entrada y salida.
+		
+		•	Definición del modelo: Creación de una arquitectura para la optimización a través de la prueba de tres modelos: El primer modelo usando SVR (Support Vector Regression), el Segundo modelo usando RBF ( Radial Basis Function) y un tercer modelo usando DNN (Deep Neural Network).
+		
+		•	Entrenamiento del modelo: Configuración del proceso de entrenamiento, incluyendo la función de pérdida y el optimizador según corresponda.
+		
+		•	Validación del modelo: Evaluación de la precisión del modelo utilizando datos de validación.
+		
+		•	Análisis de sensibilidad: Realización de un análisis de sensibilidad para identificar los factores críticos.
+		
+		\section{Resultados de la optimización, caso Ingenio X.}
+		
+		Se tomaron 11520 datos, correspondientes a mediciones por minuto, de las 7 variables mostradas en la figura 6, luego de proceder a su normalización, se procedió a llevarlos en forma grafica sobre su relación con el valor de PH de jugo encalado así se obtuvo lo mostrado en la Figura 8.\\
+
+		\vspace{-0.5cm} % Reducir espacio antes de la figura
+		\begin{figure}[H] % H para forzar la ubicación exacta
+		\captionsetup{justification=raggedright, singlelinecheck=false, labelformat=empty} % Título alineado a la izquierda
+		\caption{\textbf{Figura 8}.\\ Grafica de relación entre el PH de jugo encalado y las 6 variables restantes según proceso de la figura 6.}
+		\centering
+		% Incluir la imagen con opciones de alta calidad
+		\includegraphics[width=\linewidth, keepaspectratio=true]{RESULTADO1.png}
+		\caption*{\textit{Nota. Elaboración propia.}}
+		\end{figure}
+		\vspace{-0.5cm} % Reducir espacio después de la figura	
+
+		Se obtuvo la matriz de correlación de las 7 variables  según la Figura 9.\\
+		
+		
+		\vspace{-0.5cm} % Reducir espacio antes de la figura
+		\begin{figure}[H] % H para forzar la ubicación exacta
+		\captionsetup{justification=raggedright, singlelinecheck=false, labelformat=empty} % Título alineado a la izquierda
+		\caption{\textbf{Figura 9}.\\ Grafica de correlación entre el PH de jugo encalado y las 6 variables restantes según proceso de la figura 6.}
+		\centering
+		% Incluir la imagen con opciones de alta calidad
+		\includegraphics[width=\linewidth, keepaspectratio=true]{RESULTADO2.png}
+		\caption*{\textit{Nota. Elaboración propia.}}
+		\end{figure}
+		\vspace{-0.5cm} % Reducir espacio después de la figura	
+
+
+		Luego de procesar los scripts para los modelos SVR, RBF y DNN se obtuvieron las predicciones correspondientes y las matrices de correlación según la Figura 10.\\
+		
+	\end{multicols}
+	
+			
+		\vspace{-0.5cm} % Reducir espacio antes de la figura
+		\begin{figure}[H] % H para forzar la ubicación exacta
+		\captionsetup{justification=raggedright, singlelinecheck=false, labelformat=empty} % Título alineado a la izquierda
+		\caption{\textbf{Figura 10}.\\ Comparación entre valor real y valor predicho y matrices de correlación del pH del jugo encalado usando SVR, RBF y DNN.}
+		\centering
+		% Incluir la imagen con opciones de alta calidad
+		\includegraphics[width=\linewidth, keepaspectratio=true]{RESULTADO3.png}
+		\caption*{\textit{Nota. Elaboración propia.}}
+		\end{figure}
+		\vspace{-0.5cm} % Reducir espacio después de la figura	
+		
+		
+
+	\begin{multicols}	2
+
+		En la Tabla 2 se muestra el resumen de los resultados usando los modelos SVR, RBF y DNN, se muestran los valores promedios de las 6 variables que permitan un valor de PH en el rango de 7.2 a 7.3 así como el MSE.\\
+
+	\end{multicols}
+
+		\vspace{-0.5cm} % Reducir espacio antes de la tabla
+		\begin{table}[H] % Controla la posición exacta de la tabla
+			\captionsetup{justification=raggedright, singlelinecheck=false, labelformat=empty} % Título a la izquierda
+			\caption{\textbf{Tabla 2}.\\
+				Resumen de resultados por cada modelo.} % Leyenda en APA
+			\vspace{0.3cm} % Espacio entre la leyenda y la tabla
+			
+			% Definir una nueva columna más amplia para "Variable"
+			\noindent\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5cm} % Columna más ancha para "Variable"
+					>{\centering\arraybackslash}X 
+					>{\centering\arraybackslash}X 
+					>{\centering\arraybackslash}X 
+					>{\centering\arraybackslash}X}
+				\hline
+				\textbf{Variable} & \textbf{Unidad} & \textbf{SVR} & \textbf{RBF} & \textbf{DNN} \\
+				\hline
+				Flujo\_Jugo\_Colado           	& m3/hr & 144.70 & 219.50 & 253.49 \\
+				Temp\_Jugo\_Colado            	& °C    & 63.28  & 62.45  & 53.70  \\
+				Nivel\_Jugo\_Colado           	& \%    & 30.62  & 33.84  & 31.36  \\
+				Velocidad\_Bomba\_Jugo\_Colado 	& \%    & 72.78  & 78.86  & 86.65  \\
+				Nivel\_Tanque\_Sacarato       	& \%    & 56.71  & 57.05  & 54.75  \\
+				Velocidad\_Bomba\_Sacarato    	& \%    & 62.81  & 68.03  & 50.36  \\
+				MSE                           	& --    & 0.2053 & 0.1955 & 0.1184 \\
+				\hline
+			\end{tabularx}
+			
+			\caption*{\textit{Nota}. Elaboración propia.} % Nota en cursiva según APA
+		\end{table}
+		\vspace{-0.5cm} % Reducir espacio después de la tabla
+
+
+	\begin{multicols}	2
+
+
+		\section{Conclusiones}
+	
+		
+		El trabajo desarrollado permite ahondar en la aplicación de un modelo de control predictivo para el procesamiento de variables de proceso de un Ingenio azucarero, lo cual según el análisis bibliográfico no está muy desarrollado.
+		
+		Se realizó la optimización del PH de Jugo encalado a través de la prueba de tres modelos: El primer modelo usando SVR, el segundo modelo usando RBF y un tercer modelo usando DNN, los resultados óptimos se obtienen con el modelo de Redes Neuronales Profundas (DNN), así pasamos de un factor de correlación de 0.38 a 0.74 con un MSE de 11.84\%.
+		
+		Con el modelo DNN es posible definir el rango de las 6 variables que permitan un valor de PH entre 7.2 y 7.3 para evitar las pérdidas o destrucción de la Sacarosa presente en el jugo encalado. La Sacarosa es el compuesto cristalizable que constituye el azúcar comercial de un Ingenio Azucarero.
+		
+		La función de optimización fue establecida combinando los valores óptimos de los parámetros de orden con el modelo de cada sistema de flujo. Los valores óptimos de los parámetros de orden se utilizaron como objetivos de control para optimizar los parámetros operacionales.
+		
+		
+		El uso de las Redes Neuronales Profundas aplicadas al control de procesos industriales nos permite visualizar un ajuste al espectro de variables para optimizar el valor del PH de jugo encalado.\\
+		
+	\end{multicols}	
+	
+	\newpage	
+	
+		% Sección de Anexos
+		\noindent\textbf{Anexo 1: Codigo Python para modelo DNN}
+		
+		\begin{lstlisting}[]
+		import numpy as np
+		import pandas as pd
+		import matplotlib.pyplot as plt
+		import seaborn as sns
+		from sklearn.model_selection import train_test_split
+		from sklearn.preprocessing import MinMaxScaler
+		from sklearn.metrics import mean_squared_error
+		import tensorflow as tf
+		from tensorflow.keras.models import Sequential
+		from tensorflow.keras.layers import Dense
+		
+		# Cargar los datos
+		file_path = '0.DATOS_PH.xlsx'  # Ruta a tu archivo de datos
+		data = pd.read_excel(file_path, sheet_name='200')
+		
+		# Preprocesamiento: eliminar las columnas de fecha y hora
+		data_processed = data.drop(columns=['Date', 'Time'])
+		
+		# Eliminar filas con valores NaNs
+		data_processed = data_processed.dropna()
+		
+		# Reporte de estadística descriptiva
+		descriptive_stats = data_processed.describe()
+		print("Reporte de Estadística Descriptiva:")
+		print(descriptive_stats)
+		
+		# Guardar el reporte de estadística descriptiva en un archivo CSV
+		descriptive_stats.to_csv('reporte_estadistica_descriptiva.csv', index=True)
+		
+		# Definir las variables de entrada (X) y la salida (y)
+		X = data_processed.drop(columns=['PH_JUGO_ENCALADO'])
+		y = data_processed['PH_JUGO_ENCALADO']
+		
+		# Normalizar los datos
+		scaler = MinMaxScaler()
+		X_scaled = scaler.fit_transform(X)
+		
+		# Dividir los datos en entrenamiento y prueba
+		X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, random_state=42)
+		
+		# Crear el modelo DNN
+		dnn_model = Sequential()
+		
+		# Capa de entrada y primera capa oculta con 64 neuronas
+		dnn_model.add(Dense(64, input_dim=X_train.shape[1], activation='relu'))
+		
+		# Segunda capa oculta con 32 neuronas
+		dnn_model.add(Dense(32, activation='relu'))
+		
+		# Tercera capa oculta con 16 neuronas
+		dnn_model.add(Dense(16, activation='relu'))
+		
+		# Capa de salida con 1 neurona (regresión)
+		dnn_model.add(Dense(1))
+		
+		# Compilar el modelo con el optimizador Adam y la pérdida MSE
+		dnn_model.compile(optimizer='adam', loss='mean_squared_error')
+		
+		# Entrenar el modelo
+		history = dnn_model.fit(X_train, y_train, epochs=100, batch_size=10, validation_data=(X_test, y_test))
+		
+		# Predecir en el conjunto de prueba
+		y_pred_dnn = dnn_model.predict(X_test).flatten()  # Asegurarse de que y_pred_dnn sea 1D
+		
+		# Evaluar el modelo
+		mse_dnn = mean_squared_error(y_test, y_pred_dnn)
+		print(f"MSE del modelo DNN: {mse_dnn}")
+		\end{lstlisting}
+
+		
+	\newpage	
+		
+	\begin{multicols}	2
+		
+	
+		% Sección de Referencias en Times New Roman 10 puntos, alineada a la izquierda
+		\noindent\textbf{Referencias}
+		\noindent
+		\begin{flushleft}
+
+		1.	A., Naregalkar., S., D.. (2022). 2. Least Square Support Vector Machines Laguerre Hammerstein Model Identification and Non-linear Model Predictive Controller Design for pH Neutralization Process. Gazi university journal of science,  doi: 10.35378/gujs.798451
+		
+		2.	Akshaykumar, N., \&\ Durairaj, S. (2024). LSSVML Hammerstein Identification and Nonlinear Model-Based Controller Paradigms for a Real-Time pH Neutralization Process. Iranian Journal of Chemistry and Chemical Engineering, 43(1), 395-417. Scopus. https://doi.org/10.30492/ijcce.2023.1987608.5819
+		
+		3.	Alabi, T. M., Aghimien, E. I., Agbajor, F. D., Yang, Z., Lu, L., Adeoye, A. R., \&\ Gopaluni, B. (2022a). A review on the integrated optimization techniques and machine learning approaches for modeling, prediction, and decision making on integrated energy systems. Renewable Energy, 194, 822-849. https://doi.org/10.1016/j.renene.2022.05.123
+		
+		4.	Alabi, T. M., Aghimien, E. I., Agbajor, F. D., Yang, Z., Lu, L., Adeoye, A. R., \&º Gopaluni, B. (2022b). A review on the integrated optimization techniques and machine learning approaches for modeling, prediction, and decision making on integrated energy systems. Renewable Energy, 194, 822-849. https://doi.org/10.1016/j.renene.2022.05.123
+		
+		5.	Chanin, Panjapornpon., Patcharapol, Chinchalongporn., Santi, Bardeeniz., Ratthanita, Makkayatorn., Witchaya, Wongpunnawat. (2022). 1. Reinforcement Learning Control with Deep Deterministic Policy Gradient Algorithm for Mul-tivariable pH Process. Processes,  doi: 10.3390/pr10122514
+		
+		6.	Durairaj, S., Xavier, J., Patnaik, S. K., \&\ Panda, R. C. (2023). Deep Learning Based System Identification and Nonlinear Model Predictive Control of pH Neutralization Process. Industrial and Engineering Chemistry Research, 62(33), 13061-13080. Scopus. https://doi.org/10.1021/acs.iecr.3c01212
+		
+		7.	Haykin, S. S., \&\ Haykin, S. S. (2009). Neural networks and learning machines (3rd ed). Prentice Hall.
+		
+		8.	Khosla, A., Chatterjee, P., Ali, I., \&\ Joshi, D. (Eds.). (2023). Optimization Techniques in Engineering: Advances and Ap-plications.
+		
+		9.	Kulkarni, A. J., \&\ Satapathy, S. C. (Eds.). (2020). Optimization in Machine Learning and Applications. Springer Singapore. https://doi.org/10.1007/978-981-15-0994-0
+		
+		10.	Li, J., Tang, Z., Luan, H., Liu, Z., Xu, B., Wang, Z., \&\ He, W. (2023). An Improved Method of Model-Free Adaptive Pre-dictive Control: A Case of pH Neutralization in WWTP. Processes, 11(5). Scopus. https://doi.org/10.3390/pr11051448
+		
+		11.	Martins, J. R. R. A., \&\ Ning, A. (2021). Engineering Design Optimization (1.a ed.). Cambridge University Press. https://doi.org/10.1017/9781108980647
+		
+		12.	Mirjalili, S. (2019). Evolutionary Algorithms and Neural Networks (Vol. 780). Springer International Publishing. https://doi.org/10.1007/978-3-319-93025-1
+		
+		13.	P. Rein, (2007). Cane Sugar Engineering. Verlag Dr Albert Bartens, Berlin, ISBN: 978-3-87040-167-2.
+		
+		14.	P., Otálora., José, Luis, Guzmán., Manuel, Berenguel., Francisco, Gabriel, Acién. (2023). 3. Data-Driven pH Model in Raceway Reactors for Freshwater and Wastewater Cultures. Mathematics,  doi: 10.3390/math11071614
+		
+		15.	Palacio-Morales, J., Tobón, A., \&\ Herrera, J. (2021). Optimization based on pattern search algorithm applied to ph non-linear control: Application to alkalinization process of sugar juice. Processes, 9(12). Scopus. https://doi.org/10.3390/pr9122283
+		
+		16.	Rackemann, D., \&\ Marasinghege, C. (2024). Optimisation of pH for minimising juice degradation during evaporation. Zuckerindustrie, 149(3), 201-207. Scopus. https://doi.org/10.36961/si31014
+		
+		17.	Sandeep, Kumar, Sunori., Pradeep, Kumar, Juneja., Mayank, Chaturvedi., Parvesh, Saini. (2016). 1. Model Order Reduc-tion of a Higher Order Model of pH Neutralizer of Sugar Mill.   doi: 10.1109/CICN.2016.134
+		
+		18.	Sena, H. J., Silva, F. V. D., \&\ Fileti, A. M. F. (2021). ANN model adaptation algorithm based on extended Kalman filter applied to pH control using MPC. Journal of Process Control, 102, 15-23. Scopus. https://doi.org/10.1016/j.jprocont.2021.04.001
+		
+		19.	Sunori, S. K., Joshi, K. A., Negi, P. B., Mittal, A., Garia, P., Maurya, S., \&\ Juneja, P. (2022). Design of Digital and Robust Control Systems for Sugar Refinery. Proc. - Int. Conf. Smart Syst. Inventive Technol., ICSSIT, 527-532. Scopus. https://doi.org/10.1109/ICSSIT53264.2022.9716315
+		
+		20.	Sunori, S. K., Negi, P. B., Mittal, A., Bhawana, Goyal, P., \& Juneja, P. K. (2022). Soft computing-based optimization of pH control system of sugar mill. En I. Jeena Jacob, F. M. Gonzalez-Longatt, S. Kolandapalayam Shanmugam, \& I. Izonin (Eds.), \textit{Expert clouds and applications} (Vol. 209, pp. 271--281). Springer Singapore. \url{https://doi.org/10.1007/978-981-16-2126-0_24}.
+			
+		21.	Talha, Akca., Cenk, Ulu., S.T., Obut. (2023). 1. Inverse neuro-fuzzy model based controller design for a ph neutralization process. Journal of scientific reports-A, doi: 10.59313/jsr-a.1197288
+		
+		22.	Wang, S., Zhang, L., Wang, P., Li, J., Jiang, W., \&\ Liu, B. (2024). Feed Forward Cascade PID Based Predictive Control of the PH Value of Desulfurization Slurry in Thermal Power Units. IAENG International Journal of Computer Science, 51(7), 842-851. Scopus.
+		
+		23.	Wang, Y., Zhang, N., Chen, C., Jiang, Y., \&\ Liu, T. (2023). Nonlinear Adaptive Generalized Predictive Control for PH Model of Nutrient Solution in Plant Factory Based on ANFIS. Processes, 11(8). Scopus. https://doi.org/10.3390/pr11082317
+		
+		24.	Xu, Y., Zeng, X., Bernard, S., \&\ He, Z. (2022). Data-driven prediction of neutralizer pH and valve position towards precise control of chemical dosage in a wastewater treatment plant. Journal of Cleaner Production, 348. Scopus. https://doi.org/10.1016/j.jclepro.2022.131360
+
+		\end{flushleft}
+
+
+	\end{multicols}
+
+
+
+
+
+
+\vspace{10cm}
+
+\end{document}
+		

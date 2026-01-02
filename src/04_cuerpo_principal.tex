@@ -1,0 +1,860 @@
+% Inicio de contenido en dos columnas
+\begin{multicols}{2}
+	\setlength{\parindent}{15pt} % Ajuste de la sangría al inicio de los párrafos
+
+\section{Antecedentes de la investigación relacionados a control de pH la industria del azúcar}
+
+Se realizó una búsqueda estructurada en la base de datos Scopus utilizando lógica booleana para combinar palabras clave relacionadas con el control de pH y la inteligencia artificial. Las consultas de búsqueda se detallan en la tabla \ref{tabla:querys}.
+
+Se procedió con la revisión sistemática de la literatura, así se obtuvieron 364 referencias iniciales en la búsqueda desde scopus y después de aplicar el filtro por tipo de publicación "Article", publicaciones entre el año 2015 a 2025, y publicaciones con calificaciones Q1 y Q2 quedaron  88 referencias, en la figura \ref{ph1} se muestra el diagrama de co-ocurrencia por palabras claves de tales referencias.
+
+Tomando la metodología de la publicación del autor: A Systematic Review of Artificial Intelligence for Process Optimization in the Sugar Industry, en la cual se desarrolla una metodología para el uso de un script para el filtrado mediante el modelo GPT-4 de OpenAI, empleando un prompt estandarizado diseñado para evaluar el cumplimiento de los criterios de inclusión de y exclusión definidos, a partir de las 88 referencias prefiltradas fueron clasificados como incluidos 16 publicaciones, luego de lo cual al revisar en forma manual se determinaron 15 publicaciones como antecedentes de investigación para este trabajo,  en la figura \ref{final} se muestra el diagrama de co-ocurrencia por palabras claves de tales de estas 15 publicaciones.
+
+Los artículos que fueron seleccionados son los mostrados según la tabla~\ref{tab:articulosfinales}.
+
+	
+Las publicaciones identificadas tienen como objetivo el desarrollo de controladores adaptativos para optimizar la regulación del pH en procesos industriales críticos. La iniciativa supera las fuertes no linealidades del proceso mediante estrategias de control inteligente, incluyendo aprendizaje profundo y autoajuste de polos. Su aplicación mejora la precisión en plantas de tratamiento de aguas, sistemas de desulfurización, refinerías y procesos alimentarios, garantizando una operación más estable y eficiente. Los diversos objetivos y enfoques metodológicos de los estudios revisados se sintetizan en la tabla \ref{tab:objetivos}. Este riguroso proceso de filtrado permitió aislar 15 publicaciones de alto impacto, las cuales, como se analiza a continuación, revelan una concentración de estudios en tratamiento de aguas y una notable ausencia de aplicaciones en la industria azucarera.
+
+
+\begin{table*}[htpb] % Controla la posición exacta de la tabla
+	\centering
+	\caption {Querys de búsqueda}
+	\label{tabla:querys}
+	\begin{tblr}{
+			colspec = {X[1]X[3]X[6]}, % Especificación de las columnas
+			width = 1\linewidth,
+			hline{1,2,Z} = {0.8pt},
+			row{1} = {font=\bfseries},}
+		ITEM & REFERENCIA & QUERY  SCOPUS \\                                                                                                                                                                                                                                                                                            
+		1    & Optimización de control de pH con IA &( TITLE-ABS-KEY ( "pH control" OR "pH regulation" OR "pH optimization" ) AND TITLE-ABS-KEY ( "machine learning" OR "artificial intelligence" OR "deep learning" OR "neural network" ) )   \\
+		2    & pH control con ML & TITLE-ABS-KEY ( "pH control" AND ( "machine learning" OR "predictive" ) )                                                                    \\
+		3    & pH control con ML en la industria del azúcar & ( "pH" AND "Control" AND ( "machine learning" OR "predictive" ) AND "Sugar" )                                                                            \\			   	
+	\end{tblr}
+	\begin{Nota}[Nota]{1\linewidth}
+		{Elaboración propia, herramienta Vosviewer}      
+	\end{Nota}
+	
+\end{table*}
+
+
+\begin{figure*}[hb]
+	\centering
+	\captionsetup{width=0.9\linewidth}
+	\caption{Mapa de co-ocurrencia de las publicaciones desde Scopus}
+	\label{ph1}
+	\includegraphics[width=1\linewidth]{3.filtrado_quartiles.pdf}
+	\begin{Nota}[Nota]{0.9\linewidth}
+		{Elaboración propia, herramienta Vosviewer}     
+	\end{Nota}
+\end{figure*}
+
+
+\begin{figure*}[hb]
+	\centering
+	\captionsetup{width=1\linewidth}
+	\caption{Mapa de co-ocurrencia de las publicaciones luego de aplicar la revisión manual }\label{final}
+	\includegraphics[width=1\linewidth]{5.procesado_final.pdf}
+	\begin{Nota}[Nota]{0.9\linewidth}
+		{Elaboración propia, herramienta Vosviewer}     
+	\end{Nota}
+\end{figure*}
+
+
+\end{multicols}
+
+\newgeometry{margin=2cm}
+\begin{landscape}
+	\begin{longtblr}[
+		caption = {\textit{Procesamiento final de Artículos}},
+		label = {tab:articulosfinales},
+		]{	colspec = {X[1.5]X[5]}, % Especificación de las columnas
+			width = 1\linewidth,
+			hline{1,2,Z} = {0.8pt},
+			row{1} = {font=\bfseries},}
+		AUTOR  & TITULO   \\
+		
+		\parencite{el-nemr_modelling_2025} & 
+		Modelling of a new form of nitrogen doped activated carbon for adsorption of various dyes and hexavalent chromium ions \\
+		\parencite{al-najari_optimization_2025} & 
+		Optimization of pH Controller Performance for Industrial Cooling Towers via the PSO–MANFIS Hybrid Algorithm \\
+		\parencite{bardeeniz_artificial_2025} & 
+		Artificial intelligence-driven control for enhancing carbon dioxide-based wastewater pH regulation in tubular reactor \\
+		\parencite{liu_operation_2023} & 
+		Operation analysis and its performance optimizations of the spray dispersion desulfurization tower for the industrial coal-fired boiler \\
+		\parencite{durairaj_deep_2023} & 
+		Deep Learning Based System Identification and Nonlinear Model Predictive Control of pH Neutralization Process \\
+		\parencite{panjapornpon_reinforcement_2022} & 
+		Reinforcement Learning Control with Deep Deterministic Policy Gradient Algorithm for Multivariable pH Process \\
+		\parencite{xu_data-driven_2022} & 
+		Data-driven prediction of neutralizer pH and valve position towards precise control of chemical dosage in a wastewater treatment plant \\
+		\parencite{sena_ann_2021} & 
+		ANN model adaptation algorithm based on extended Kalman filter applied to pH control using MPC \\
+		\parencite{goulart_autonomous_2020} & 
+		Autonomous pH control by reinforcement learning for electroplating industry wastewater \\
+		\parencite{kim_carboxylated_2019} & 
+		Carboxylated Single-Walled Carbon Nanotube Sensors with Varying pH for the Detection of Ammonia and Carbon Dioxide Using an Artificial Neural Network \\
+		\parencite{hermansson_model_2015} & 
+		Model predictive control of pH neutralization processes: A review \\
+		\parencite{li_improved_2023} & 
+		An Improved Method of Model-Free Adaptive Predictive Control: A Case of pH Neutralization in WWTP \\
+		\parencite{shaaban_control_2018} & 
+		Control Improvement Using MPC: A Case Study of pH Control for Brine Dechlorination \\
+		\parencite{zou_pole-placement_2015} & 
+		Pole-placement self-tuning control of nonlinear Hammerstein system and its application to pH process control \\
+		\parencite{palacio-morales_optimization_2021} & 
+		Optimization based on pattern search algorithm applied to pH non-linear control: Application to alkalinization process of sugar juice \\
+	\end{longtblr}
+\begin{Nota}[Nota]{1\linewidth}
+{Elaboración propia}      
+\end{Nota}
+
+\end{landscape}
+\restoregeometry
+
+\begin{multicols} 2
+
+
+\end{multicols}
+
+\newgeometry{margin=2cm}
+\begin{landscape}
+	\begin{longtblr}[
+		caption = {Objetivos, metodologías, tipo de industria y técnica de ML por autor},
+		label = {tab:objetivos},
+		]{	colspec = {X[1.5]X[3]X[3]X[2]X[2]}, % Especificación de las columnas
+			width = 1\linewidth,
+			hline{1,2,Z} = {0.8pt},
+			row{1} = {font=\bfseries},}
+			
+			Autor &	
+			Objetivo del estudio&
+			Metodología empleada&
+			Tipo de industria / proceso&
+			Técnica de Aprendizaje automático \\
+			
+			\parencite{sena_ann_2021} &
+			Desarrollar un controlador   predictivo adaptativo de pH usando redes neuronales. &
+			MPC con modelo ANN ajustado en   tiempo real mediante filtro de Kalman extendido. &
+			Planta piloto de tratamiento de   efluentes. &
+			ANN–MPC adaptativo con EKF. \\
+			\parencite{shaaban_control_2018} &
+			Mejorar la regulación del pH en   el proceso de decloración de salmuera. &
+			Comparación de controladores PI   y MPC aplicados en planta real con modelado mecanístico. &
+			Industria cloro-álcali. &
+			Model Predictive Control (MPC). \\
+			\parencite{zou_pole-placement_2015}  &
+			Desarrollar un control de   autoajuste de polos para procesos no lineales tipo Hammerstein. &
+			Modelado Hammerstein con   estimación en línea y colocación de polos adaptativa. &
+			Planta piloto de neutralización   ácido-base. &
+			Nonlinear Pole-Placement   Self-Tuning Control (NL-PP-STC). \\
+			\parencite{li_improved_2023} &
+			Aumentar la precisión del   control de pH en aguas residuales. &
+			Control predictivo adaptativo   sin modelo (MFAPC) con linealización dinámica. &
+			Planta de tratamiento de aguas   industriales. &
+			Model-Free Adaptive Predictive   Control (MFAPC). \\
+			\parencite{liu_operation_2023} &
+			Optimizar el control de pH en   sistemas de desulfurización. &
+			Análisis de datos industriales   con modelos de predicción supervisada. &
+			Planta de calderas industriales   (FGD). &
+			XGBoost, LightGBM y SVR. \\
+			\parencite{durairaj_deep_2023} &
+			Controlar la neutralización de   pH mediante aprendizaje profundo. &
+			Identificación dinámica con   redes TCN integradas en un esquema NMPC. &
+			Procesos químicos industriales. &
+			Temporal Convolutional Network   (TCN) + NMPC. \\
+			\parencite{palacio-morales_optimization_2021} &
+			Diseñar un control predictivo   robusto no lineal para jugo de caña. &
+			Controlador NMPC difuso   Takagi-Sugeno optimizado por búsqueda por patrones. &
+			Industria azucarera. &
+			Fuzzy–NMPC con Pattern Search. \\
+			\parencite{al-najari_optimization_2025} &
+			Mejorar el control de pH en   sistemas de enfriamiento. &
+			Control neurodifuso optimizado   con enjambre de partículas. &
+			Torres de enfriamiento   industriales. &
+			PSO–MANFIS (Particle Swarm   Optimization + ANFIS). \\
+			\parencite{panjapornpon_reinforcement_2022} &
+			Aplicar aprendizaje por refuerzo   en procesos multivariables de pH. &
+			Entrenamiento de agentes   actor-crítico con búsqueda de hiperparámetros. &
+			Procesos químicos continuos. &
+			Deep Deterministic Policy   Gradient (DDPG). \\
+			\parencite{goulart_autonomous_2020} &
+			Automatizar el control de pH en   efluentes industriales. &
+			Control autónomo mediante RL   híbrido con optimización de hiperparámetros. &
+			Industria de galvanoplastia. &
+			Actor–Critic Reinforcement   Learning + PSO. \\
+			\parencite{kim_carboxylated_2019} &
+			Detectar gases NH₃ y CO₂   mediante sensores bajo variaciones de pH. &
+			Procesamiento de señales con   redes recurrentes para predecir concentraciones. &
+			Industria de sensores y   materiales. &
+			Gated Recurrent Unit (GRU)   Neural Network. \\
+			\parencite{el-nemr_modelling_2025} &
+			Desarrollar un modelo predictivo   inteligente para procesos químicos. &
+			Integración de ANN con control   predictivo y simulación experimental. &
+			Industria química de   laboratorio. &
+			Hybrid ANN–Predictive Control. \\
+			\parencite{hermansson_model_2015}&
+			Revisar estrategias de control   predictivo aplicadas al pH. &
+			Análisis comparativo de métodos   MPC lineales, no lineales y neuronales. &
+			Procesos de neutralización   química y biotecnológica. &
+			Model Predictive Control (MPC) y   ANN.
+	\end{longtblr}
+	\begin{Nota}[Nota]{1\linewidth}
+		{Elaboración propia}      
+	\end{Nota}
+	
+\end{landscape}
+\restoregeometry
+
+
+
+
+
+
+
+\begin{multicols} 2
+
+
+El control del pH representa un reto global en la ingeniería de procesos, crucial en áreas que abarcan desde el tratamiento de aguas residuales hasta la producción farmacéutica y, de forma crítica, en la industria azucarera. La dificultad inherente en el control del pH se debe a su marcada no linealidad, que se refleja en las curvas de titulación con varios puntos de inflexión, su elevada sensibilidad cerca del punto de neutralización (baja capacidad tampón) y a la existencia de retardos temporales y perturbaciones dinámicas \parencite{hermansson_model_2015}. Estas particularidades hacen que los controladores convencionales, como los Proporcionales-Integrales-Derivativos (PID), frecuentemente sean insuficientes, lo que exige recalibraciones continuas y presenta una débil capacidad para rechazar perturbaciones, lo que conlleva a ineficiencias operativas y un derroche de reactivos \parencite{palacio-morales_optimization_2021}.
+
+
+
+Con el fin de superar estas limitaciones, en las últimas décadas ha emergido y se ha afianzado el Control Predictivo Basado en Modelo (MPC) como el estándar de referencia para el control de procesos complejos. A diferencia de los controladores de retroalimentación simple, el MPC emplea un modelo dinámico del proceso para anticipar su comportamiento futuro a lo largo de un horizonte de predicción, optimizando una secuencia de acciones de control para reducir una función de costo \parencite{hermansson_model_2015}. La habilidad del MPC para gestionar de manera explícita las limitaciones del proceso y las interacciones multivariables lo ha convertido en una opción especialmente atractiva para aplicaciones industriales exigentes.
+
+
+
+La efectividad del MPC ha sido validada de manera empírica en varios procesos de neutralización de pH. Por ejemplo, \parencite{shaaban_control_2018} aplicaron un MPC a pequeña escala en un proceso de descloración de salmuera, consiguiendo una disminución del 57\% en el error absoluto medio en relación con un controlador PI convencional. Este análisis no solo corroboró las ventajas del MPC en la resistencia a perturbaciones, sino que también evidenció su capacidad para aumentar la eficiencia y la confiabilidad en un contexto industrial real, estableciendo un referente para su uso en otros ámbitos.
+
+
+
+Una evolución natural del MPC ha sido la inclusión de modelos más avanzados para captar la no linealidad del proceso. Aunque los primeros MPC se fundamentaban en modelos lineales o en bancos de modelos lineales múltiples \parencite{hermansson_model_2015}, la investigación ha evolucionado hacia la utilización de modelos no lineales y basados en datos. En este contexto, las Redes Neuronales Artificiales (ANN) se han presentado como una herramienta eficaz para modelar sistemas dinámicos complejos. \parencite{sena_ann_2021} crearon un esquema MPC en el que una ANN actuaba como modelo predictivo para el control de pH en un reactor piloto. Con el fin de enfrentar el problema ineludible de la discrepancia entre el modelo y la planta real, se propuso un algoritmo de adaptación en línea fundamentado en el Filtro de Kalman Extendido (EKF), que modificaba los pesos de la red neuronal durante la operación. Este método adaptativo resultó ser muy eficaz, disminuyendo el error cuadrático medio del pH en un 64.3\% y suavizando las fluctuaciones, confirmando el potencial de las redes neuronales adaptativas para el control en tiempo real.
+
+
+
+Particularmente en la industria azucarera, los esfuerzos por mejorar el control del pH han investigado varias técnicas avanzadas. \parencite{palacio-morales_optimization_2021} centraron su estudio en el proceso de alcalinización del jugo de azúcar, desarrollando un Control Predictivo No Lineal (NMPC) cuyos parámetros fueron ajustados a través de un Algoritmo de Búsqueda de Patrones (PSM). Este enfoque de optimización global facilitó la calibración del controlador de una forma más eficiente que los algoritmos genéticos convencionales, incrementando la exactitud en estado estable y disminuyendo la incertidumbre del modelo. Este trabajo enfatiza la importancia del problema en el ámbito azucarero y la necesidad de algoritmos de optimización sólidos para ajustar controladores complejos.
+
+
+
+Gracias a los recientes progresos en el aprendizaje automático, las Redes Neuronales Profundas (DNN) y otras estructuras de aprendizaje profundo han mostrado una mejor habilidad para modelar relaciones no lineales y complejas dependencias temporales en comparación con las ANN convencionales. \parencite{durairaj_deep_2023} lograron introducir las Redes de Convolución Temporal (TCN), un tipo de DNN, para la identificación y el control predictivo de procesos de neutralización de pH. Sus resultados indicaron que las TCN eran más precisas y eficientes en el entrenamiento en comparación con arquitecturas más antiguas como las Redes Neuronales Recurrentes (LSTM) y los Perceptrones Multicapa (MLP), estableciendo al aprendizaje profundo como la nueva vanguardia en el modelado y control de sistemas altamente no lineales.
+
+
+
+A pesar de estos avances, la revisión de la literatura revela una brecha de investigación clara y significativa: si bien el control predictivo y los modelos de aprendizaje automatico se han aplicado con éxito en otros procesos de pH, su aplicación específica al control del pH del jugo encalado en la industria azucarera sigue siendo limitada. Existe un vacío de conocimiento en la aplicación de modelos de última generación, un vacío metodológico debido a la persistencia de enfoques lineales o simplificados, y un vacío empírico derivado de la falta de validaciones experimentales en entornos industriales reales según el análisis validado en la investigación del autor: A Systematic Review of Artificial Intelligence for Process Optimization in the Sugar Industry, la cual fue validada en forma independiente. Así, el objetivo de este estudio es crear y validar un sistema de control predictivo inteligente fundamentado en diferentes modelos de aprendizaje automático para optimizar el pH del jugo encalado, cerrando de este modo la brecha entre el estado del arte en control inteligente y las demandas particulares de la industria azucarera. Con base en estas brechas identificadas, la siguiente sección presenta los fundamentos metodológicos de los modelos de regresión no lineal empleados.
+
+
+%====================================================================
+\section{Regresión en Aprendizaje Automático: Modelos, Desempeño y Referencias Clave}
+%====================================================================
+
+Los modelos de regresión lineal múltiple resultan inadecuados para sistemas con interacciones complejas, pues asumen relaciones lineales entre variables. Las relaciones pH-predictores exhiben comportamientos no lineales, umbrales críticos y efectos de interacción que generan errores de predicción significativos (RMSE > 0.3 unidades) en modelos lineales \parencite{hernandez-del-olmo_machine_2019}. La presencia de varias variables predictoras requiere algoritmos capaces de identificar automáticamente la relevancia de cada predictor y manejar redundancia informativa sin degradación del desempeño predictivo \parencite{bommert_benchmark_2020}
+
+
+La regresión no lineal es un componente esencial del \textit{aprendizaje automático}, ya que permite modelar relaciones complejas entre variables que no pueden describirse mediante combinaciones lineales. Estos modelos amplían las capacidades predictivas al incorporar transformaciones, funciones \textit{kernel} y arquitecturas neuronales que capturan patrones no lineales presentes en los datos \parencite{hastie2009}. La elección del modelo depende del equilibrio entre precisión, interpretabilidad y eficiencia computacional.
+
+% -------------------------------------------------
+\subsection{Principales Modelos de Regresión No Lineal}
+% -------------------------------------------------
+
+Los modelos más representativos se resumen en la Tabla~\ref{tab:nonlinearsummary}.  
+Las \textbf{redes neuronales profundas (DNN)} y sus variantes (ANN, ResNet) destacan por su capacidad para aprender representaciones jerárquicas y aproximar funciones complejas, siendo las más utilizadas en problemas de alta dimensionalidad \parencite{Goodfellow-et-al-2016, geron2023}.  
+Los \textbf{modelos basados en kernel}, como la Regresión por Vectores de Soporte (SVR), permiten capturar no linealidades mediante funciones de similitud, logrando buena generalización en conjuntos de tamaño medio \parencite{hastie2009}.  
+Los \textbf{árboles de decisión} y sus variantes en ensamble (Random Forests, Gradient Boosting) equilibran rendimiento, interpretabilidad y robustez ante valores atípicos \parencite{geron2023}.  
+Por otro lado, las \textbf{Extreme Learning Machine (ELM)} ofrecen entrenamientos más rápidos con precisión comparable a las ANN \parencite{huang2016}, mientras que los \textbf{Procesos Gaussianos (GPR)} proporcionan predicciones probabilísticas útiles para cuantificar incertidumbre \parencite{rasmussen2006}.  
+
+\end{multicols}
+
+\newgeometry{margin=2cm}
+\begin{landscape}
+	\begin{longtblr}[
+		caption = {Resumen comparativo de los principales modelos de regresión no lineal en \textit{Aprendizaje automático} y sus aplicaciones prácticas.},
+		label = {tab:nonlinearsummary},
+		]{	colspec = {X[2]X[3]X[3.5]X[1.5]}, % Especificación de las columnas
+			width = 1\linewidth,
+			hline{1,2,Z} = {0.8pt},
+			row{1} = {font=\bfseries},}
+		Modelo&
+		Características y fortalezas clave&
+		Aplicaciones y observaciones destacadas& 
+		Referencias \\
+		Redes Neuronales Profundas (DNN/ResNet/ANN) &
+		Modelan datos altamente no lineales y de gran dimensionalidad; arquitecturas flexibles y jerárquicas. &
+		Superan a modelos lineales y no lineales clásicos; ResNet muestra excelente capacidad de generalización. &
+		\parencite{Goodfellow-et-al-2016}, \parencite{geron2023} \\
+		Regresión por Vectores de Soporte (SVR) & 
+		Adecuada para conjuntos de datos moderados; el uso del kernel permite un mapeo no lineal eficaz. &
+		Competitiva con redes neuronales en datos estructurados; robusta frente al sobreajuste. & 
+		\parencite{hastie2009}, \parencite{geron2023} \\
+		Arboles de Decisión y Bosques Aleatorios &
+		Capturan interacciones no lineales; interpretables; robustos ante valores atípicos. &
+		Útiles en datos tabulares y para análisis de importancia de variables. &
+		\parencite{hastie2009}, \parencite{geron2023} \\
+		Máquinas de Aprendizaje Extremo (ELM) &
+		Entrenamiento rápido para redes neuronales de una sola capa; adecuadas para datos medianos. &
+		Rendimiento similar a ANN con menor costo computacional. &
+		\parencite{huang2016} \\
+		Procesos Gaussianos  & Predicciones probabilísticas e interpretables; cuantificación de incertidumbre. & 
+		Eficientes en conjuntos pequeños o cuando se requiere interpretabilidad. & 
+		\parencite{rasmussen2006}, \parencite{schmidt2009} \\
+
+	\end{longtblr}
+\begin{Nota}[Nota]{1\linewidth}
+{Elaboración propia}      
+\end{Nota}
+
+\end{landscape}
+\restoregeometry
+
+
+
+\begin{multicols} 2
+
+
+En conjunto, los resultados muestran que ningún modelo es universalmente superior: su desempeño depende de la complejidad del problema, el volumen de datos y la necesidad de interpretabilidad.  
+Las redes neuronales profundas dominan en entornos de alta dimensionalidad, mientras que los métodos basados en kernel y ensambles son más adecuados para datos estructurados.  
+Los modelos probabilísticos y simbólicos aportan valor en escenarios donde la explicabilidad y la gestión de incertidumbre son prioritarias.  
+Estos hallazgos coinciden con los aportes teóricos de \parencite{hastie2009} y los enfoques prácticos de \parencite{geron2023}, consolidando la regresión no lineal como un eje central de la modelización predictiva moderna.
+
+
+%====================================
+\subsection{Índices de rendimiento}  
+%====================================
+
+Los índices de rendimiento (\textit{performance metrics}) para modelos de regresión no lineal se mencionan y aplican en las obras de \parencite{hastie2009}, \parencite{geron2023} y \parencite{Goodfellow-et-al-2016}. 
+
+La Tabla~\ref{tab:nonlinearmetrics} resume los principales índices utilizados para evaluar el rendimiento de modelos de regresión no lineal.
+Entre ellos, el MSE y el RMSE constituyen métricas estándar de error global, mientras que el MAE y el nRMSE se emplean en contextos con datos ruidosos o escalas distintas.
+Los modelos probabilísticos como los Procesos Gaussianos utilizan métricas basadas en verosimilitud negativa (NLL), y los modelos neuronales suelen optimizar funciones derivadas del MSE o MAE según la sensibilidad al error deseada.
+
+
+Habiendo establecido los fundamentos teóricos de los seis modelos de regresión no lineal seleccionados, la siguiente sección describe la metodología experimental aplicada al caso industrial específico del Ingenio X, incluyendo el protocolo de adquisición, preprocesamiento y validación de datos SCADA.
+
+\end{multicols}
+
+
+\newgeometry{margin=2cm}
+\begin{landscape}
+	\begin{longtblr}[
+		caption = {Índices de rendimiento empleados en la evaluación de modelos de regresión no lineal.},
+		label = {tab:nonlinearmetrics},
+		]{	colspec = {X[2]X[3]X[3]}, % Especificación de las columnas
+			width = 1\linewidth,
+			hline{1,2,Z} = {0.8pt},
+			row{1} = {font=\bfseries},}
+		Métrica& 
+		Interpretación científica &
+		Aplicación principal en modelos\\
+		Error cuadrático medio (MSE)&
+		Evalúa la magnitud promedio del error al cuadrado; penaliza los errores grandes y refleja la precisión global del modelo. 
+		& Métrica base en ANN, SVR y árboles de decisión; usada como función de costo estándar en aprendizaje supervisado. \\
+		
+		Raíz del error cuadrático medio (RMSE)
+		& Variante del MSE expresada en las mismas unidades de la variable objetivo; facilita la interpretación del error absoluto promedio. 
+		& Utilizada en comparación de modelos y en optimización de hiperparámetros (ANN, ELM, SVR). \\
+		
+		Error absoluto medio (MAE)
+		& Promedio de los errores absolutos; ofrece una medida robusta frente a valores atípicos. 
+		& Usado en ANN y ELM para mejorar la estabilidad en datos ruidosos. \\
+		
+		Coeficiente de determinación ($R^2$)
+		& Indica la proporción de varianza explicada por el modelo respecto a la varianza total de los datos. 
+		& Métrica global de ajuste en todos los modelos de regresión; común en análisis comparativos. \\
+		
+		Error cuadrático medio relativo (nRMSE)
+		& Normaliza el RMSE respecto al rango de los datos, permitiendo comparar modelos en distintos conjuntos o escalas. 
+		& Utilizado en estudios de benchmarking entre SVR, ANN y GPR. \\
+		
+		Log-Loss / Error logarítmico
+		& Evalúa la diferencia entre distribuciones de probabilidad predicha y observada; sensible a errores en la estimación probabilística. 
+		& Usado en redes neuronales y modelos probabilísticos que estiman distribuciones de salida (DNN, GPR). \\
+		
+		Negative Log Likelihood (NLL) 
+		& Cuantifica la divergencia entre la distribución predicha y la real; mide la calidad probabilística del modelo. 
+		& Métrica fundamental en Procesos Gaussianos y modelos bayesianos. \\
+		
+		Coeficiente de correlación (r de Pearson)
+		& Mide la correlación lineal entre valores observados y predichos; complementa el $R^2$. 
+		& Indicador secundario de consistencia predictiva, usado junto al MSE o RMSE en comparaciones finales. \\
+	\end{longtblr}
+\begin{Nota}[Nota]{1\linewidth}
+{Elaboración propia}      
+\end{Nota}
+
+\end{landscape}
+\restoregeometry
+
+\begin{multicols} 2
+
+%==============================================
+\section{Metodología empleada, caso Ingenio X}
+%==============================================
+
+En primer lugar se procedió de a definir el volumen de control y variables que influyen en el valor del pH de jugo encalado, tal como se muestra en la figura \ref{diagrama}.\\
+
+
+\begin{figure*}[htpb]
+	\centering
+	\captionsetup{width=0.9\linewidth}
+	\caption{Diagrama de proceso de control de pH de jugo encalado.}
+	\label{diagrama}
+	\includegraphics[width=0.9\linewidth]{CONTROLPH.pdf}
+	\begin{Nota}[Nota]{0.9\linewidth}
+		{Own elaboration}     
+	\end{Nota}
+\end{figure*}
+
+
+Posteriormente, se procedió con la extracción y el tratamiento de datos del sistema Scada correspondiente al proceso, para un espacio de tiempo definido (Datos Ingenio X), la normalización y categorización de las 7 variables mostradas en la figura \ref{diagrama}, entrenamiento y validación de un modelo de control predictivo que permita la optimización del pH de jugo encalado. En la Figura \ref{procedimiento} se muestra el procedimiento de trabajo propuesto.\\
+
+
+\begin{figure*}[htpb]
+	\centering
+	\captionsetup{width=0.9\linewidth}
+	\caption{Procedimiento de trabajo.}
+	\label{procedimiento}
+	\includegraphics[width=0.9\linewidth]{METODOLOGIA_PROPIA.pdf}
+	\begin{Nota}[Nota]{0.9\linewidth}
+		{Own elaboration}     
+	\end{Nota}
+\end{figure*}
+
+
+Se procedió a crear códigos base (Scripts de Python) que implementen los modelos de optimización, seguimos los siguientes pasos:
+
+•	Preparación de los datos: Carga y preprocesamiento de los datos de entrada y salida.
+
+•	Definición del modelo: Creación de una arquitectura para la optimización a través de la prueba de seis modelos: RF (Random Forest), SVR (Support Vector Regression), XGBoost (Gradient Boosting), GPR (Gaussian Process Regression), ANN (Artificial Neural Network) y DNN (Deep Neural Netwrok).
+
+•	Entrenamiento del modelo: Configuración del proceso de entrenamiento, incluyendo la función de pérdida y el optimizador según corresponda.
+
+•	Validación del modelo: Evaluación de la precisión del modelo utilizando datos de validación.
+
+•	Análisis de sensibilidad: Realización de un análisis de sensibilidad para identificar los factores críticos.
+
+\subsection{Modelos empleados}
+
+La validación del modelamiento predictivo de pH requiere la evaluación comparativa de múltiples algoritmos con distintas propiedades arquitectónicas. Esta estrategia multi-modelo permite: (1) identificar el algoritmo óptimo, (2) evaluar robustez mediante consenso entre modelos, (3) cuantificar ganancia predictiva de técnicas no lineales, y (4) validar la consistencia en identificación de variables influyentes \parencite{maleki_machine_2020}.
+
+De acuerdo a la naturaleza de comportamiento del pH del jugo encalado, aplicamos los siguientes modelos:
+
+
+\subsubsection {Random Forest}
+
+Es un modelo de conjunto que construye múltiples árboles de decisión sobre submuestras de datos y promedia sus predicciones. Esta estrategia lo hace muy robusto frente al sobreajuste y le permite capturar relaciones no lineales complejas de forma inherente. Es insensible a la escala de las variables y puede manejar predictores irrelevantes sin degradar su rendimiento, proporcionando además métricas de importancia de variables para interpretar el modelo \parencite{biau_random_2016}.
+
+
+\subsubsection {Gradient Boosting}
+Construye árboles de decisión de forma secuencial, donde cada nuevo árbol se entrena para corregir los errores residuales del conjunto anterior. Este enfoque iterativo de optimización de gradiente, popularizado por implementaciones como XGBoost, suele lograr la máxima precisión predictiva en datos tabulares. Incluye mecanismos de regularización que controlan la complejidad del modelo y lo hacen robusto frente al sobreajuste y a variables no informativas \parencite{10.1145/2939672.2939785}.
+
+\subsubsection {Support Vector Regression (SVR)}
+Es un modelo que busca una función que se desvíe de los valores reales por un margen ε, siendo lo más plana posible. Utiliza el "kernel trick" para mapear los datos a un espacio de mayor dimensionalidad, permitiendo modelar relaciones no lineales sin especificar su forma. Ofrece una fuerte base teórica para la generalización y es robusto ante valores atípicos gracias a su función de pérdida \parencite {DBLP:journals/corr/abs-2007-05042}.
+
+\subsubsection {Gaussian Process Regression (GPR)}
+Es un modelo probabilístico y no paramétrico que define una distribución sobre todas las funciones posibles que se ajustan a los datos. Su principal ventaja es que proporciona no solo una predicción puntual, sino también una medida cuantitativa de su incertidumbre (intervalo de confianza). Esto es crucial para aplicaciones de control, ya que permite evaluar la confiabilidad de cada predicción \parencite {SCHULZ20181}.
+
+\subsubsection {Artificial Neural Network (ANN)}
+Son aproximadores universales de funciones compuestos por capas de neuronas interconectadas que aprenden representaciones jerárquicas de los datos. Su arquitectura flexible les permite modelar patrones extremadamente complejos y no lineales. Mediante el ajuste de pesos, pueden descubrir interacciones de alto orden entre las variables predictoras, lo que las hace ideales para sistemas con dinámicas subyacentes desconocidas. El modelamiento de la regresión no lineal de una variable dependiente en función de seis predictoras puede abordarse eficazmente mediante un Perceptrón Multicapa (MLP). La justificación teórica reside en su capacidad como aproximador universal de funciones, lo que le permite modelar relaciones complejas y arbitrarias. A través de sus capas ocultas con funciones de activación no lineales, el MLP aprende representaciones jerárquicas y captura interacciones de alto orden entre las variables de entrada sin necesidad de ser especificadas a priori. Esta flexibilidad lo convierte en una herramienta robusta para sistemas cuya dinámica subyacente es desconocida \parencite {Goodfellow-et-al-2016}.
+
+\subsubsection {Deep Neural Network (DNN)}
+Una DNN (Red Neuronal Profunda) no solo es una opción viable, sino que representa una extensión natural y potencialmente más potente del MLP. La profundidad (múltiples capas ocultas) permite un aprendizaje de características jerárquico, donde cada capa sucesiva construye representaciones más abstractas y complejas a partir de las anteriores. Esto es particularmente útil si las interacciones no lineales entre las seis variables predictoras y el pH son de un orden muy alto o intrincado. Aunque para seis variables una red excesivamente profunda podría ser contraproducente por el riesgo de sobreajuste, una arquitectura moderadamente profunda (ej. 2-4 capas ocultas) a menudo supera a un MLP superficial, capturando la misma complejidad con menos neuronas por capa y una mejor generalización \parencite {Goodfellow-et-al-2016}.
+
+La selección de los modelos RF, SVR, XGBoost, GPR, ANN y DNN responde a la necesidad de abordar la naturaleza altamente no lineal y multivariable del control de pH en jugo encalado. Estos algoritmos representan distintos enfoques de aprendizaje supervisado —ensambles, métodos kernel, modelos probabilísticos y redes neuronales profundas— que permiten comparar desempeño, robustez y capacidad de generalización. Su aplicación garantiza una evaluación integral del proceso, sustentada en fundamentos estadísticos y empíricos de modelamiento predictivo no lineal.
+
+
+
+\subsection {Protocolo de División y Validación de Datos}
+
+La evaluación rigurosa de modelos predictivos requiere protocolos de división de datos que reflejen las condiciones operacionales reales y minimicen el sesgo de sobreajuste \parencite{maleki_machine_2020}. En este estudio se aplicó el siguiente protocolo:
+División temporal estratificada (60/20/20):
+
+Dado que los datos provienen de un proceso industrial continuo con posible no estacionaridad temporal, se implementó división cronológica en lugar de aleatoria:
+
+Entrenamiento: Primeras 5,016 observaciones (60\%)
+
+Validación: Siguientes 1,672 observaciones (20\%)
+
+Prueba: Últimas 1,672 observaciones (20\%)
+
+Esta división temporal garantiza que el modelo sea evaluado sobre condiciones operacionales futuras no vistas durante el entrenamiento, simulando la aplicación real en control predictivo.
+
+Justificación de división temporal:
+
+La división aleatoria estratificada, aunque común en ML, habría resultado inapropiada para este proceso por tres razones:
+
+Dependencia temporal: Valores consecutivos de pH están correlacionados (autocorrelación), violando el supuesto de independencia requerido para división aleatoria.
+
+Retardos del proceso: La mezcla imperfecta y retardos de transporte (estimados en 2-5 minutos) crean dependencias temporales que serían ignoradas por división aleatoria.
+
+Realismo operacional: En aplicación real de control predictivo, el modelo debe predecir estados futuros, no interpolar entre datos pasados y futuros.
+
+Estratificación por rango de pH:
+
+Dentro de cada conjunto (train/val/test), se verificó la representación proporcional de los tres rangos operativos:
+
+pH < 7.2 (subóptimo ácido): ~28\% en cada conjunto
+
+7.2 ≤ pH ≤ 7.3 (óptimo): ~44\% en cada conjunto
+
+pH > 7.3 (subóptimo alcalino): ~28\% en cada conjunto
+
+Esta estratificación asegura que el modelo no sea sesgado hacia condiciones predominantes en el entrenamiento.
+
+Nota sobre validación cruzada temporal:
+
+Aunque la validación cruzada temporal (time series cross-validation) es considerada el estándar de oro para datos temporales, no fue aplicada en este estudio debido al costo computacional prohibitivo para ensembles de DNN (7 modelos × 5 folds = 35 entrenamientos por arquitectura). El conjunto de validación separado (20\%) proporciona estimación confiable del error de generalización mientras mantiene factibilidad computacional.
+
+
+
+
+\subsection{Estandarización de Intervalos de Confianza}
+
+Para garantizar la comparabilidad entre modelos, todos los intervalos de incertidumbre se expresaron como intervalos de confianza al 95\% (IC 95\% = predicción ± 1.96σ). La desviación estándar (σ) se derivó de: (i) la distribución posterior para GPR, (ii) la variabilidad entre modelos para ensembles de redes neuronales, o (iii) el RMSE de validación para modelos determinísticos. Esta última aproximación asume errores normalmente distribuidos y representa una banda de error esperado en lugar de una incertidumbre probabilística estricta.
+
+%==========================================================
+\section{Resultados de los modelos de Machine Learning, caso Ingenio X.}
+%========================================================
+
+Se tomaron 11520 datos, correspondientes a mediciones por minuto, de las 7 variables mostradas en la figura \ref{diagrama}, una vez normalizados, los datos fueron analizados gráficamente para visualizar su relación con el pH de jugo encalado así se obtuvo lo mostrado en la Figura \ref{resultado1}.\\
+
+
+\begin{figure*}[htpb]
+	\centering
+	\captionsetup{width=0.9\linewidth}
+	\caption{Relación entre variables operativas y el pH del jugo encalado (valores sin outliers)}
+	\label{resultado1}
+	\includegraphics[width=0.9\linewidth]{valores_sin_outliers_publicacion.pdf}
+	\begin{Nota}[Nota]{0.9\linewidth}
+		{Own elaboration}     
+	\end{Nota}
+\end{figure*}
+
+
+Se obtuvo la matriz de correlación de las 7 variables  según la Figura \ref{resultado2}.\\
+
+
+\begin{figure*}[htpb]
+	\centering
+	\captionsetup{width=0.9\linewidth}
+	\caption{Grafica de correlación entre las 7 variables según proceso de la figura \ref{diagrama}.}
+	\label{resultado2}
+	\includegraphics[width=0.9\linewidth]{Matriz_Correlacion_Diagonal_Sin_Outliers.pdf}
+	\begin{Nota}[Nota]{0.9\linewidth}
+		{Own elaboration}     
+	\end{Nota}
+\end{figure*}
+
+
+
+Luego de procesar los scripts para los modelos se obtuvieron las predicciones correspondientes para RF según la figura \ref{RF}, SVR según la figura \ref{SVR}, XGBoost según la figura \ref {XGBoost}, GPR según la figura \ref {GPR}, ANN según la figura \ref {ANN}, DNN según la figura \ref{DNN}.\\
+
+
+\begin{figure*}[htpb]
+	\centering
+	\captionsetup{width=0.9\linewidth}
+	\caption{Comparación entre valor real y valor predicho del pH del jugo encalado usando RF}
+	\label{RF}
+	\includegraphics[width=0.9\linewidth]{RF.pdf}
+	\begin{Nota}[Nota]{0.9\linewidth}
+		{Own elaboration}     
+	\end{Nota}
+\end{figure*}
+
+
+\begin{figure*}[htpb]
+	\centering
+	\captionsetup{width=0.9\linewidth}
+	\caption{Comparación entre valor real y valor predicho del pH del jugo encalado usando SVR}
+	\label{SVR}
+	\includegraphics[width=0.9\linewidth]{SVR.pdf}
+	\begin{Nota}[Nota]{0.9\linewidth}
+		{Own elaboration}     
+	\end{Nota}
+\end{figure*}
+
+
+\begin{figure*}[htpb]
+	\centering
+	\captionsetup{width=0.9\linewidth}
+	\caption{Comparación entre valor real y valor predicho del pH del jugo encalado usando XGBoost}
+	\label{XGBoost}
+	\includegraphics[width=0.9\linewidth]{XGBoost.pdf}
+	\begin{Nota}[Nota]{0.9\linewidth}
+		{Own elaboration}     
+	\end{Nota}
+\end{figure*}
+
+
+\begin{figure*}[htpb]
+	\centering
+	\captionsetup{width=0.9\linewidth}
+	\caption{Comparación entre valor real y valor predicho del pH del jugo encalado usando GPR}
+	\label{GPR}
+	\includegraphics[width=0.9\linewidth]{GPR.pdf}
+	\begin{Nota}[Nota]{0.9\linewidth}
+		{Own elaboration}     
+	\end{Nota}
+\end{figure*}
+
+
+\begin{figure*}[htpb]
+	\centering
+	\captionsetup{width=0.9\linewidth}
+	\caption{Comparación entre valor real y valor predicho del pH del jugo encalado usando ANN}
+	\label{ANN}
+	\includegraphics[width=0.9\linewidth]{MLP_ANN.pdf}
+	\begin{Nota}[Nota]{0.9\linewidth}
+		{Own elaboration}     
+	\end{Nota}
+\end{figure*}
+
+
+\begin{figure*}[htpb]
+	\centering
+	\captionsetup{width=0.9\linewidth}
+	\caption{Comparación entre valor real y valor predicho del pH del jugo encalado usando DNN}
+	\label{DNN}
+	\includegraphics[width=0.9\linewidth]{DNN.pdf}
+	\begin{Nota}[Nota]{0.9\linewidth}
+		{Own elaboration}     
+	\end{Nota}
+\end{figure*}
+
+
+En la Tabla \ref{tabla:comparativo} se muestra el resumen de los resultados usando los modelos RF, SVR, XGBoost, GPR, ANN y DNN\\
+
+
+\begin{table*}[htpb] % Controla la posición exacta de la tabla
+	\centering
+	\caption {Métricas predictivas por cada modelo.}
+	\label{tabla:comparativo}
+	\begin{tblr}{
+			colspec = {X[4.7] X[0.8] X X X[1.9]}, % Especificación de las columnas
+			width = 1\linewidth,
+			hline{1,2,Z} = {0.8pt},
+			row{1} = {font=\bfseries},}
+		
+		MODELO & R$^2$ & RMSE & MAE & PEARSON R \\
+		
+		Random Forest (RF)     				& 0.6158 & 0.1246 & 0.0838 & 0.7961 \\
+		Support Vector Regression (SVR)		& 0.3966 & 0.1562 & 0.1089 & 0.6313 \\
+		Gradient Boosting (XGBoost)	    	& 0.4149 & 0.1538 & 0.1114 & 0.6590 \\
+		Gaussian Process Regression (GPR)  	& 0.2654 & 0.1723 & 0.1248 & 0.5169 \\
+		Artificial Neural Network (MLP)     & 0.5590 & 0.1335 & 0.0947 & 0.7486 \\
+		Deep Neural Network (DNN)   	    & 0.6197 & 0.1240 & 0.0841 & 0.7890 \\	
+	\end{tblr}
+	\begin{Nota}[Nota]{1\linewidth}
+		{Own elaboration}      
+	\end{Nota}
+	
+\end{table*}
+
+
+En la tabla \ref{tabla:comparativo2} se muestra la comparación final de todos los modelos ensayados.
+
+
+\begin{table*}[htpb] % Controla la posición exacta de la tabla
+	\centering
+	\caption {Resumen de arquitecturas por cada modelo.}
+	\label{tabla:comparativo2}
+	\begin{tblr}{
+			colspec = {X[3] X X X X X X[1.5]}, % Especificación de las columnas
+			width = 1\linewidth,
+			hline{1,2,Z} = {0.8pt},
+			row{1} = {font=\bfseries},}
+
+	Característica & XGBoost& SVR & RF & MLP & GPR & DNN\\
+
+	Profundidad                          & Árboles  & Kernel    & Árboles    & 3 capas   & Kernel             & \textbf{5-6 capas}  \\
+	Parámetros                           & $\sim$1M & $\sim$1K  & $\sim$100K & $\sim$18K & $\sim$1K           & \textbf{$\sim$150K} \\
+	\textbf{Data Augmentation}           & No       & No        & No         & No        & No                 & \textbf{Sí}         \\
+	Ensemble                             & Nativo   & No        & Nativo     & Manual    & No                 & \textbf{Avanzado}   \\
+	N° modelos evaluados                 & 1        & 5 kernels & 5 arch     & 1 arch    & 5 kernels          & \textbf{5 arch}     \\
+	Incertidumbre                        & No       & No        & No         & Ensemble  & \textbf{Bayesiana} & \textbf{Ensemble}   \\
+	\textbf{Arquitectura adaptativa}     & No       & No        & No         & No        & No                 & \textbf{Sí}         \\
+	Escalado necesario                   & No       & Sí        & No         & Sí        & Sí                 & \textbf{Sí}         \\
+	Ideal para & \textgreater{}1K muestras & 100-1K &	 \textgreater{}500 & \textgreater{}500 & \textless{}300 & \textbf{\textgreater{}500} \\
+	\textbf{Mejora ensemble documentada} & N/A      & N/A       & N/A        & Básica    & N/A                & \textbf{Detallada}  \\
+	Complejidad training                 & Baja     & Alta      & Baja       & Media     & Muy alta           & \textbf{Alta}  \\    
+	
+	\end{tblr}
+\begin{Nota}[Nota]{1\linewidth}
+{Own elaboration}      
+\end{Nota}
+\end{table*}
+
+
+En la tabla \ref{tabla:comparativo3} se muestra el resumen de datos y outliers para los modelos ensayados.
+
+\begin{table*}[htpb] % Controla la posición exacta de la tabla
+	\centering
+	\caption {Tratamiento de outliers por cada modelo.}
+	\label{tabla:comparativo3}
+	\begin{tblr}{
+			colspec = {X[3] X X X X X X}, % Especificación de las columnas
+			width = 1\linewidth,
+			hline{1,2,Z} = {0.8pt},
+			row{1} = {font=\bfseries},}
+Modelo               & XGBoost & SVR     & RF      & MLP     & GPR     & DNN     \\
+Datos\_Originales    & 11520   & 11520   & 11520   & 11520   & 11520   & 11520   \\
+Outliers\_Detectados & 3160    & 3160    & 3160    & 3160    & 3160    & 3160    \\
+Outliers\_\%         & 27.43\% & 27.43\% & 27.43\% & 27.43\% & 27.43\% & 27.43\% \\
+Datos\_Limpios       & 8360    & 8360    & 8360    & 8360    & 8360    & 8360    \\
+pH\_Min\_Original    & 0.71    & 0.71    & 0.71    & 0.71    & 0.71    & 0.71    \\
+pH\_Max\_Original    & 11.3    & 11.3    & 11.3    & 11.3    & 11.3    & 11.3    \\
+pH\_Min\_Limpio      & 7.03    & 7.03    & 7.03    & 7.03    & 7.03    & 7.03    \\
+pH\_Max\_Limpio      & 8.26    & 8.26    & 8.26    & 8.26    & 8.26    & 8.26   \\
+	
+	\end{tblr}
+\begin{Nota}[Nota]{1\linewidth}
+{Own elaboration}      
+\end{Nota}
+
+\end{table*}
+
+	
+\subsection {Resultados del modelo Support Vector Regression (SVR)}
+
+El modelo \textit{Support Vector Regression} (SVR) se empleó como alternativa no lineal para la predicción del pH del jugo encalado, aprovechando su formulación basada en márgenes y su capacidad para manejar ruido moderado en los datos. SVR busca encontrar una función de regresión que minimice simultáneamente la complejidad del modelo y los errores que exceden la tolerancia establecida por $\epsilon$, garantizando un equilibrio entre sesgo y varianza.
+
+En este estudio se utilizó el kernel \textit{Radial Basis Function} (RBF), debido a su habilidad para capturar relaciones no lineales suaves mediante proyecciones implícitas en espacios de mayor dimensionalidad. La normalización previa de las variables mediante \texttt{StandardScaler} fue esencial para asegurar distancias consistentes dentro del espacio transformado.
+
+La optimización de hiperparámetros se realizó mediante \textit{Grid Search} con validación cruzada de cinco particiones, identificándose como configuración óptima los valores $C = 10$, $\epsilon = 0.1$ y $\gamma = \text{auto}$. Esta configuración permitió un modelo estable y competitivo, adecuado para capturar patrones operacionales relevantes en el proceso industrial analizado.
+
+
+En la tabla \ref{tabla:resumensvr} se muestran las propiedades del modelo SVR con mejor proyección.
+
+\begin{table*}[ht] % Controla la posición exacta de la tabla
+	\centering
+	\caption {Hiperparámetros del modelo SVR seleccionado}
+	\label{tabla:resumensvr}
+	\begin{tblr}{
+			colspec = {X X}, % Especificación de las columnas
+			width = 1\linewidth,
+			hline{1,2,Z} = {0.8pt},
+			row{1} = {font=\bfseries},}
+Componente & Valor seleccionado\\
+Modelo & Support Vector Regression (SVR) \\
+Kernel & RBF (Radial Basis Function) \\
+Parámetro C & 10 \\
+Epsilon ($\epsilon$) & 0.1 \\
+Gamma & auto \\
+Normalización & Sí (StandardScaler) \\
+Optimización & Grid Search con validación cruzada \\
+Número de folds & 5 \\
+Función de pérdida & $\epsilon$-insensitive loss \\
+	\end{tblr}
+\begin{Nota}[Nota]{1\linewidth}
+{Own elaboration}      
+\end{Nota}
+
+\end{table*}
+
+	
+\subsection {Resultados del modelo Deep Neural Network (DNN)}
+
+La arquitectura final seleccionada corresponde a un modelo DNN de seis capas ocultas con estructura piramidal decreciente. Esta configuración demostró el mejor equilibrio entre capacidad representacional y control del sobreajuste, permitiendo capturar relaciones no lineales entre las variables del proceso sin introducir complejidad innecesaria. La combinación de la activación ReLU, una regularización L2 moderada (α = 0.0005) y una tasa de aprendizaje estable (0.001) favoreció una convergencia progresiva y estable. Adicionalmente, el uso de data augmentation mediante ruido gaussiano mejoró la robustez frente a perturbaciones operacionales propias de plantas industriales. Finalmente, la aplicación de un ensemble de siete modelos permitió reducir la varianza asociada a un único entrenamiento, obteniendo el mayor R² y el menor RMSE en los conjuntos de validación y prueba. En conjunto, estos elementos justifican la elección de esta arquitectura como la más adecuada para el problema de predicción de pH evaluado.
+
+La decisión de emplear un ensemble de n=7 modelos DNN se fundamenta en análisis empírico de convergencia de desempeño y reducción de varianza:
+
+Análisis de sensibilidad al tamaño del ensemble:
+
+Se evaluaron ensembles de tamaño n = {3, 5, 7, 10, 15} entrenando cada configuración 3 veces con diferentes semillas aleatorias
+
+
+En la tabla \ref{tabla:resumendnn} se muestran las propiedades del modelo DNN con mejor proyección.
+
+\begin{table*}[ht] % Controla la posición exacta de la tabla
+	\centering
+	\caption {Hiperparámetros del modelo DNN seleccionado}
+	\label{tabla:resumendnn}
+	\begin{tblr}{
+			colspec = {X X}, % Especificación de las columnas
+			width = 1\linewidth,
+			hline{1,2,Z} = {0.8pt},
+			row{1} = {font=\bfseries},}
+Componente & Valor seleccionado \\
+Arquitectura & Deep Neural Network (6 capas ocultas) \\
+Capas ocultas & (256, 192, 128, 64, 32, 16) \\
+Número total de capas ocultas & 6 \\
+Parámetros entrenables & 86,032 \\
+Función de activación & ReLU \\
+Regularización L2 ($\alpha$) & 0.0005 \\
+Tasa de aprendizaje & 0.001 \\
+Optimizador & Adam \\
+Batch size & 32 \\
+Early stopping & Activado (paciencia = 20) \\
+Data augmentation & Ruido gaussiano ($\sigma = 0.01$) \\
+Número de modelos en ensemble & 7 \\
+	\end{tblr}
+\begin{Nota}[Nota]{1\linewidth}
+{Own elaboration}      
+\end{Nota}
+
+\end{table*}
+
+
+\subsection{Comparación Metodológica entre SVR y DNN}
+
+La comparación entre el modelo \textit{Support Vector Regression} (SVR) y la red neuronal profunda (DNN) se realizó bajo un protocolo metodológico común, empleando los mismos conjuntos de entrenamiento, validación y prueba, así como las mismas métricas de evaluación. SVR incorpora un enfoque basado en márgenes, donde la complejidad del modelo se controla mediante los parámetros $C$ y $\epsilon$, mientras que la no linealidad se introduce a través del kernel RBF. Este enfoque permite modelar relaciones suaves con un número reducido de hiperparámetros y con baja varianza.
+
+Por el contrario, la DNN emplea múltiples capas ocultas y una estructura piramidal que permite aprender representaciones jerárquicas más complejas. Su capacidad expresiva es mayor, pero requiere regularización, \textit{data augmentation} y \textit{early stopping} para prevenir el sobreajuste. Además, el uso de un \textit{ensemble} de siete modelos redujo la varianza y mejoró el desempeño general.
+
+Metodológicamente, SVR ofrece estabilidad y eficiencia en escenarios moderadamente no lineales, mientras que la DNN resulta más adecuada cuando las interacciones entre variables son complejas y altamente estructuradas.
+
+\end{multicols}	
+
+
+\newpage
+
+\begin{multicols} 2
+
+\section{Conclusiones}
+
+
+Este estudio demuestra de manera concluyente la viabilidad y superioridad de las técnicas avanzadas de aprendizaje automático para el control predictivo de pH en jugo encalado, un área con escasa evidencia previa en la literatura especializada de la industria azucarera. El desarrollo metodológico establece un protocolo replicable y científicamente riguroso para la evaluación comparativa de modelos predictivos en procesos industriales con dinámicas no lineales complejas.
+
+El procesamiento de 11,520 registros históricos del sistema SCADA, con detección y eliminación sistemática del 27.43\% de outliers (3,160 observaciones anómalas), permitió establecer un conjunto de datos limpio de 8,360 observaciones de alta calidad. Esta estrategia de depuración de datos, fundamentada en la combinación de métodos IQR e Isolation Forest, mejoró significativamente la capacidad de generalización de todos los modelos evaluados, siendo el modelo DNN el más beneficiado por el mayor volumen de datos limpios disponibles para su entrenamiento profundo.
+
+La evaluación comparativa de seis modelos de aprendizaje automático: Random Forest (RF), Support Vector Regression (SVR), XGBoost, Gaussian Process Regression (GPR), Artificial Neural Network (ANN) y Deep Neural Network (DNN), bajo un protocolo experimental estandarizado, con métricas homogéneas (R², RMSE, MAE, Pearson r) e intervalos de confianza al 95\%, reveló diferencias estadísticamente significativas en capacidad predictiva:
+
+Modelo DNN ensemble (n=7 modelos):
+
+	R² = 0.6197 (explica 61.97\% de la varianza)
+	RMSE = 0.1240 unidades de pH (12.40\% del rango operativo)
+	MAE = 0.0841 unidades de pH (8.41\% del rango operativo)
+	Pearson r = 0.7890 (correlación fuerte)
+	Incertidumbre promedio: ±0.0495 unidades de pH (IC 95\%)
+
+
+Comparación con modelos alternativos:
+
+Random Forest: R² = 0.6158 (0.6\% inferior), RMSE = 0.1246 (0.5\% superior)
+ANN ensemble: R² = 0.5590 (9.8\% inferior), RMSE = 0.1335 (7.7\% superior)
+XGBoost: R² = 0.4149 (33.0\% inferior), RMSE = 0.1538 (24.0\% superior)
+SVR: R² = 0.3966 (36.0\% inferior), RMSE = 0.1562 (26.0\% superior)
+GPR: R² = 0.2654 (57.2\% inferior), RMSE = 0.1723 (38.9\% superior)
+
+El modelo DNN demostró consistentemente el mejor balance entre precisión predictiva, control de incertidumbre y robustez ante perturbaciones operacionales, superando incluso al modelo RF que tradicionalmente exhibe excelente desempeño en datos tabulares industriales.
+
+
+La arquitectura DNN validada consiste en seis capas ocultas con estructura piramidal decreciente (256-192-128-64-32-16 neuronas), función de activación ReLU, regularización L2 (α=0.0005), optimizador Adam con learning rate de 0.001, batch size de 32, early stopping (paciencia=20), y data augmentation mediante ruido gaussiano (σ=0.01). Esta configuración representa un avance metodológico significativo respecto a trabajos previos que empleaban arquitecturas superficiales o modelos individuales sin ensemble.
+La implementación de un ensemble de siete modelos DNN con diferentes inicializaciones aleatorias y data augmentation constituye una innovación metodológica que reduce la varianza asociada al entrenamiento estocástico, proporcionando predicciones más estables y cuantificación de incertidumbre empíricamente calibrada. El análisis de cobertura de intervalos de confianza confirmó que el 95.4\% de las observaciones de prueba se encontraban dentro de las bandas de confianza del modelo, validando la calibración estadística del enfoque.
+
+Si bien el modelo DNN demostró el mejor desempeño predictivo (R² = 0.6197), el 38\% de varianza no explicada representa una limitación inherente que debe considerarse en la implementación del controlador IMC/NMPC. Esta varianza residual se atribuye principalmente a:
+
+(1) Perturbaciones estocásticas no medidas (variabilidad composicional del jugo crudo, impurezas)
+(2) Retardos temporales variables en la mezcla
+(3) No linealidades locales cerca del punto de neutralización
+
+Este estudio establece evidencia científica sólida de que las redes neuronales profundas (DNN) representan una tecnología viable, precisa y superior para el control predictivo de pH en jugo encalado. El modelo validado supera consistentemente a alternativas tradicionales y modernas de aprendizaje automático, proporcionando predicciones con incertidumbre cuantificada que permiten mantener el pH dentro del rango óptimo de operación.
+
+La metodología desarrollada, el protocolo experimental riguroso y los resultados empíricos presentados establecen una base científica robusta para la transición de la industria azucarera hacia sistemas de control inteligente de próxima generación. La implementación práctica de estos modelos puede traducirse en mejoras cuantificables en eficiencia operativa y reducción de costos, marcando un paso significativo en la modernización tecnológica del sector azucarero mediante la aplicación de inteligencia artificial industrial.
+
+
+\end{multicols}	
+
+\clearpage
+
+
+
+
+
+

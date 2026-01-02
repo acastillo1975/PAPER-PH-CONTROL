@@ -1,0 +1,53 @@
+% Configurar la numeración de secciones
+\setcounter{section}{0} % Para que la siguiente sección sea la 1
+\renewcommand{\thesection}{\arabic{section}} % Cambia el estilo de numeración
+
+		
+% Inicio de contenido en dos columnas
+\begin{multicols}{2}
+	\setlength{\parindent}{15pt} % Ajuste de la sangría al inicio de los párrafos
+	
+\section{Introduction}
+
+\subsection{Contexto Industrial y Problemática Técnica del  Control de pH}
+	
+El control preciso del pH en la industria azucarera representa un desafío técnico fundamental durante el tratamiento del jugo encalado, donde el valor del pH determina tanto la preservación de la sacarosa como la eficiencia de la clarificación \parencite{rein2007cane}. La operación óptima requiere mantener el pH dentro del rango estrecho de 7.2-7.3; desviaciones fuera de este intervalo resultan en pérdidas económicas cuantificables por inversión de sacarosa (pH<7.0) o degradación alcalina (pH>7.5).
+Esta criticidad operativa se agrava por características inherentes del proceso que desafían los esquemas convencionales de control: (i) no linealidad severa con curvas de titulación sigmoidales, (ii) alta sensibilidad cerca del punto de neutralización debido a baja capacidad buffer, (iii) retardos temporales por mezcla imperfecta y respuesta instrumental, y (iv) perturbaciones estocásticas en composición, temperatura y flujo. Estos factores limitan críticamente el desempeño de controladores PID tradicionales, generando oscilaciones, sobrepaso excesivo y consumo ineficiente de reactivos  \parencite{hermansson_model_2015, palacio-morales_optimization_2021}.
+
+
+\subsection  {Estado del Arte: Control Predictivo y Aprendizaje automático}
+
+Para abordar estas limitaciones, el Control Predictivo Basado en Modelos (MPC, Model Predictive Control) ha emergido como el estándar de referencia para procesos complejos multivariables. A diferencia de los controladores de retroalimentación simple, el MPC emplea un modelo dinámico del proceso para anticipar su comportamiento futuro en un horizonte temporal, optimizando una secuencia de acciones de control que minimiza una función de costo mientras respeta restricciones operativas explícitas \parencite{hermansson_model_2015}.
+
+La efectividad del MPC ha sido validada empíricamente en diversos procesos de neutralización industrial. \parencite{shaaban_control_2018} reportaron una reducción del 57\% en el error absoluto medio al implementar MPC en un proceso de decloración de salmuera, demostrando superior rechazo a perturbaciones comparado con controladores PI convencionales. Sin embargo, la eficacia del MPC depende críticamente de la precisión de su modelo interno predictivo.
+
+En este contexto, las Redes Neuronales Artificiales (ANN) han sido extensamente exploradas como modelos empíricos capaces de capturar dinámicas no lineales complejas. \parencite{sena_ann_2021} desarrollaron un esquema MPC adaptativo donde una ANN actuaba como modelo predictivo, actualizada en línea mediante un Filtro de Kalman Extendido (EKF). Esta arquitectura adaptativa logró reducir el error cuadrático medio en 64.3\% en un reactor piloto, validando la viabilidad del control inteligente adaptativo.
+
+Los recientes desarrollos en aprendizaje automático han introducido arquitecturas neuronales avanzadas con capacidades superiores para modelar sistemas de alta complejidad. Las Redes Neuronales Profundas (DNN, Deep Neural Networks) y variantes como las Redes Convolucionales Temporales (TCN) han demostrado ventajas significativas sobre arquitecturas tradicionales. \parencite{durairaj_deep_2023} evidenciaron que las TCN superaban a redes LSTM y MLP en la identificación de sistemas de neutralización de pH, estableciendo el aprendizaje profundo como nueva frontera en control de procesos.
+
+Específicamente en la industria azucarera, \parencite{palacio-morales_optimization_2021} desarrollaron un Control Predictivo No Lineal (NMPC) optimizado mediante Búsqueda de Patrones (Pattern Search Algorithm) para el proceso de alcalinización. Este enfoque mejoró la precisión en estado estacionario y redujo la incertidumbre del modelo, aunque empleó estructuras de modelado más simples que las arquitecturas profundas actuales.
+
+
+\subsection{Brechas de Investigación y objetivos}
+
+A pesar de estos avances, la revisión sistemática de literatura (364 referencias iniciales, 88 después de filtros, 15 finalmente relevantes) reveló las brechas identificadas son de naturaleza empírica y aplicada más que algorítmica:
+
+Brecha empírico-aplicada: No existen validaciones de modelos de aprendizaje automático de última generación en el control de pH de jugo encalado usando datos industriales reales a gran escala (>10,000 registros). Los estudios previos en plantas azucareras emplean modelos simplificados \parencite{palacio-morales_optimization_2021}, mientras que las arquitecturas avanzadas se han aplicado únicamente en otros sectores como tratamiento de aguas."
+
+Este trabajo tiene por objetivo desarrollar y validar comparativamente modelos predictivos  de nachine learning (RF, SVR, XGBoost, GPR, ANN o DNN) para la optimización del control de pH en jugo encalado, estableciendo el modelo base necesario para futuras implementaciones de control en tiempo real mediante esquemas IMC/NMPC.
+
+Contribución de este estudio:
+
+- Validación empírica rigurosa: Primera aplicación documentada de modelo de aprendizaje automático al proceso específico de jugo 
+encalado con datos SCADA industriales
+
+- Protocolo metodológico transferible: Framework replicable de comparación multi-modelo con cuantificación de incertidumbre
+
+- Base práctica para implementación: Modelo calibrado y validado listo para integración en sistemas de control industrial
+
+El propósito de esta investigación es ofrecer evidencia empírica para abordar las brechas detectadas, aportando una solución sólida y fundamentada en datos que busque aumentar la eficiencia, disminuir la pérdida de sacarosa y optimizar la sostenibilidad global de las operaciones de producción de azúcar.
+
+Para evaluar de manera rigurosa estas brechas y posicionar adecuadamente la contribución del presente estudio, la Sección 2 presenta una revisión sistemática de literatura que analiza 364 referencias iniciales, filtradas mediante criterios estrictos hasta identificar 15 trabajos directamente relevantes en control predictivo de pH.
+
+\end{multicols}
+
